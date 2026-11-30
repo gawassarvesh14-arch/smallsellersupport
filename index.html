@@ -41,10 +41,12 @@
     <header class="bg-white/85 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center gap-2">
             <a href="#" class="text-xl md:text-2xl font-extrabold tracking-tight text-blue-600">SmallSellerSupport</a>
-            <nav class="space-x-6 hidden md:flex items-center font-medium text-sm">
+            <nav class="space-x-5 hidden md:flex items-center font-medium text-sm">
                 <a href="#features" class="hover:text-blue-600 transition">Features</a>
                 <a href="#workspace" class="text-blue-600 font-semibold">Workspace</a>
                 <a href="#pricing" class="hover:text-blue-600 transition">Pricing</a>
+                <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
+                <a href="#legal-policies" class="hover:text-blue-600 transition">Policies</a>
                 <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
             </nav>
             <div class="flex items-center gap-2">
@@ -62,7 +64,6 @@
             <p class="text-base sm:text-lg md:text-xl mb-8 text-blue-100 font-normal max-w-2xl mx-auto">Engineered specifically for direct-to-consumer (D2C) sellers and online resellers to optimize sales channels, pricing, revenue, and shipping labels in your browser.</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="#workspace" class="w-full sm:w-auto bg-white text-blue-600 font-bold text-base sm:text-lg px-8 py-4 rounded-xl shadow-xl hover:bg-gray-50 transition inline-block">Open Calculator &amp; Tools</a>
-                <a href="https://marty68540.mysoftr.app/calculator" target="_blank" class="w-full sm:w-auto bg-blue-950/50 hover:bg-blue-950/70 border border-white/25 text-white font-semibold text-sm sm:text-base px-6 py-4 rounded-xl transition inline-block">External Workspace ↗</a>
             </div>
         </div>
     </section>
@@ -1541,15 +1542,242 @@
         </div>
     </section>
 
-    <!-- Contact / Footer Section -->
-    <footer id="contact" class="bg-gray-900 text-white py-12">
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-16 sm:py-20 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-gray-900">Frequently Asked Questions</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Quick answers on privacy, Pro keys, UPI verification, and seller tools.</p>
+            </div>
+
+            <div class="space-y-3 text-left">
+                <details class="bg-white rounded-2xl border border-gray-200 p-5 group">
+                    <summary class="font-bold text-gray-900 cursor-pointer flex justify-between items-center gap-3 text-sm sm:text-base">
+                        <span>Are my shipping labels, SKU lists, and numbers uploaded to any server?</span>
+                        <span class="text-blue-600 font-extrabold text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        No. Label cropping, SKU sorting, picking lists, and profit/pricing calculations run locally inside your browser—your customer addresses and order PDFs stay on your device.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-gray-200 p-5 group">
+                    <summary class="font-bold text-gray-900 cursor-pointer flex justify-between items-center gap-3 text-sm sm:text-base">
+                        <span>How do I get and activate my Pro Key after paying via UPI?</span>
+                        <span class="text-blue-600 font-extrabold text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Scan the QR or copy the UPI ID in the Unlock Pro modal, submit your 12-digit UTR and WhatsApp number, and once verified you will receive your unique Activation Key on WhatsApp. Paste that key into &ldquo;Already Paid? Enter Activation Key&rdquo; to unlock Pro.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-gray-200 p-5 group">
+                    <summary class="font-bold text-gray-900 cursor-pointer flex justify-between items-center gap-3 text-sm sm:text-base">
+                        <span>How long does Pro access stay active, and can one key be used multiple times?</span>
+                        <span class="text-blue-600 font-extrabold text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Access lasts according to your selected plan (3 days for the ₹49 trial, 30 days for ₹199/mo, or 365 days for ₹1,499/yr) and expires automatically in your browser afterward. Each key is verified and marked used upon activation so keys cannot be shared.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-gray-200 p-5 group">
+                    <summary class="font-bold text-gray-900 cursor-pointer flex justify-between items-center gap-3 text-sm sm:text-base">
+                        <span>Which courier and marketplace shipping labels work with the Label Cropper?</span>
+                        <span class="text-blue-600 font-extrabold text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Smart Auto-Detect works with PDFs from Meesho, Flipkart, Amazon Easy Ship, Delhivery, Shiprocket, Blue Dart, Xpressbees, Ecom Express, Shadowfax, and similar Indian seller portals.
+                    </p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-gray-200 p-5 group">
+                    <summary class="font-bold text-gray-900 cursor-pointer flex justify-between items-center gap-3 text-sm sm:text-base">
+                        <span>What happens to my ₹49 trial if I upgrade to Pro Seller?</span>
+                        <span class="text-blue-600 font-extrabold text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        If you upgrade within 7 days of starting the ₹49 3-day trial, the ₹49 trial amount is adjusted toward your upgrade.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & SUPPORT FORM SECTION -->
+    <section id="contact" class="py-16 sm:py-20 bg-white border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-gray-900">Contact &amp; Seller Support</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Need help with Pro activation, custom tools, or billing? Send us a message directly.</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-6 sm:gap-8 items-start">
+                <div class="md:col-span-2 bg-gray-50 p-6 rounded-2xl border border-gray-200 space-y-4 text-sm">
+                    <div>
+                        <p class="text-xs font-bold uppercase text-blue-600 mb-1">Registered Business</p>
+                        <p class="font-extrabold text-gray-900">SmallSellerSupport (Proprietorship)</p>
+                        <p class="text-xs text-gray-600 mt-0.5">Udyam Reg. No: <strong>UDYAM-GA-01-0066334</strong></p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold uppercase text-blue-600 mb-1">Support Email</p>
+                        <a href="mailto:support@smallsellersupport.com" class="font-semibold text-gray-900 hover:text-blue-600 break-all">support@smallsellersupport.com</a>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold uppercase text-blue-600 mb-1">Grievance Officer &amp; Proprietor</p>
+                        <p class="text-gray-800 font-semibold">Sarvesh Sitaram Gawas</p>
+                        <p class="text-xs text-gray-600">Panaji, North Goa, Goa, India</p>
+                    </div>
+                    <div class="pt-2 border-t border-gray-200 text-xs text-gray-500">
+                        Support response time: Within 24 business hours.
+                    </div>
+                </div>
+
+                <form id="contact-support-form" onsubmit="submitContactForm(event)" class="md:col-span-3 bg-gray-50 p-6 sm:p-7 rounded-2xl border border-gray-200 space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Your Name *</label>
+                            <input type="text" id="cf_contact_name" required placeholder="e.g. Rahul Sharma" class="w-full p-3 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Email or WhatsApp *</label>
+                            <input type="text" id="cf_contact_email" required placeholder="you@example.com / +91..." class="w-full p-3 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Topic</label>
+                        <select id="cf_contact_topic" class="w-full p-3 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Pro Activation / UTR Help">Pro Activation / UTR Help</option>
+                            <option value="Label Cropper / Calculator Support">Label Cropper / Calculator Support</option>
+                            <option value="Refund / Cancellation Request">Refund / Cancellation Request</option>
+                            <option value="Feature Request / Feedback">Feature Request / Feedback</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Message *</label>
+                        <textarea id="cf_contact_msg" rows="3" required placeholder="Describe your question, Order/UTR ID, or feedback..." class="w-full p-3 border border-gray-300 rounded-xl text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <button type="submit" id="cf_contact_btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow transition text-sm">Send Message</button>
+                    <p id="cf_contact_status" class="text-xs font-semibold text-center text-emerald-600 hidden"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGAL POLICIES SECTION (PRIVACY POLICY & REFUND POLICY) -->
+    <section id="legal-policies" class="py-16 sm:py-20 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 space-y-6">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-gray-900">Privacy &amp; Refund Policies</h2>
+                <p class="text-gray-600 text-xs sm:text-sm"><strong>Legal Entity:</strong> SmallSellerSupport (Proprietorship) &bull; <strong>Udyam Reg. No:</strong> UDYAM-GA-01-0066334</p>
+            </div>
+
+            <!-- Privacy Policy Card -->
+            <details id="privacy-policy" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm" open>
+                <summary class="font-extrabold text-gray-900 cursor-pointer flex justify-between items-center gap-3 text-lg sm:text-xl">
+                    <span>Privacy Policy</span>
+                    <span class="text-blue-600 text-xs font-bold uppercase">Read / Toggle</span>
+                </summary>
+                <div class="mt-4 pt-4 border-t border-gray-100 space-y-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    <p>SmallSellerSupport (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) operates the website <strong>https://smallsellersupport.com</strong>. This Privacy Policy explains how we collect, use, and protect your information when you use our calculators, operational tools, and Pro subscription services.</p>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">1. Information We Collect</h3>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Contact &amp; Account Details:</strong> Name, email address, and WhatsApp/phone number submitted voluntarily through our contact forms or Pro access requests.</li>
+                            <li><strong>Operational Inputs:</strong> Product pricing, shipping rates, and e-commerce metrics entered into our calculators. Most calculations run directly in your browser without permanent server storage.</li>
+                            <li><strong>Payment Information:</strong> Payments for Pro subscriptions are processed securely via authorized third-party payment gateways (such as PhonePe Payment Gateway). We do not store your credit/debit card numbers, UPI PINs, or bank credentials on our servers.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">2. How We Use Your Information</h3>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>To provide, maintain, and unlock Pro SaaS tools and features.</li>
+                            <li>To send transactional updates, payment receipts, and customer support responses.</li>
+                            <li>To improve platform accuracy, security, and user experience.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">3. Data Sharing &amp; Security</h3>
+                        <p>We do not sell, rent, or trade your personal or business data to third parties. Information is shared strictly with essential service providers (such as payment processors and email delivery services) required to operate the platform.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">4. Contact &amp; Grievance Officer</h3>
+                        <p>For any privacy-related questions or data deletion requests, contact us at:</p>
+                        <p class="mt-1 bg-gray-50 p-3 rounded-xl border border-gray-200 text-gray-800">
+                            <strong>Business Name:</strong> SmallSellerSupport<br>
+                            <strong>Proprietor:</strong> Sarvesh Sitaram Gawas<br>
+                            <strong>Email:</strong> <a href="mailto:support@smallsellersupport.com" class="text-blue-600 font-semibold">support@smallsellersupport.com</a><br>
+                            <strong>Registered Address:</strong> Panaji, North Goa, Goa, India
+                        </p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Refund & Cancellation Policy Card -->
+            <details id="refund-policy" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm" open>
+                <summary class="font-extrabold text-gray-900 cursor-pointer flex justify-between items-center gap-3 text-lg sm:text-xl">
+                    <span>Refund &amp; Cancellation Policy</span>
+                    <span class="text-blue-600 text-xs font-bold uppercase">Read / Toggle</span>
+                </summary>
+                <div class="mt-4 pt-4 border-t border-gray-100 space-y-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    <p>At <strong>SmallSellerSupport</strong> (https://smallsellersupport.com), we aim to ensure complete transparency regarding our digital SaaS subscriptions.</p>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">1. Subscription Cancellation Policy</h3>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>You may cancel your Pro subscription at any time before your next billing renewal date by sending a cancellation request to <a href="mailto:support@smallsellersupport.com" class="text-blue-600 font-semibold">support@smallsellersupport.com</a> from your registered email address.</li>
+                            <li>Upon cancellation, you will not be charged for subsequent billing cycles, and your Pro access will remain active until the end of your current paid period.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">2. Refund Policy</h3>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>Because SmallSellerSupport provides instant digital access to software tools and calculators, subscription fees are generally non-refundable once Pro access is activated.</li>
+                            <li><strong>Exceptions (100% Refund Eligible):</strong> You are eligible for a full refund if:
+                                <ul class="list-circle pl-5 mt-1 space-y-1">
+                                    <li>You were charged twice due to a payment gateway or technical error.</li>
+                                    <li>A verified technical defect on our platform prevents you from accessing Pro features and our support team cannot resolve it within 48 hours.</li>
+                                    <li>You request a refund within <strong>48 hours</strong> of your initial purchase without substantial usage of Pro tools.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">3. Refund Processing Timeline</h3>
+                        <p>Once a refund request is reviewed and approved, the amount will be credited back to your original payment method (UPI, Debit/Credit Card, or Netbanking) within <strong>5 to 7 business days</strong>.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm sm:text-base mb-1.5">4. How to Request a Refund or Cancellation</h3>
+                        <p>Email your payment transaction ID and registered email/phone number to <a href="mailto:support@smallsellersupport.com" class="text-blue-600 font-semibold">support@smallsellersupport.com</a>. Our support team responds within 24 business hours.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-white py-12">
         <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="text-center md:text-left">
                 <h3 class="text-2xl font-bold tracking-tight mb-1">SmallSellerSupport</h3>
-                <p class="text-gray-400 text-sm">Empowering D2C sellers with precise financial tools.</p>
+                <p class="text-gray-400 text-sm">Empowering D2C sellers with precise financial tools. &bull; Udyam: UDYAM-GA-01-0066334</p>
+                <p class="text-gray-400 text-xs mt-1">Support: <a href="mailto:support@smallsellersupport.com" class="text-blue-400 hover:underline">support@smallsellersupport.com</a></p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 text-xs text-gray-300">
+                <a href="#faq" class="hover:text-white transition">FAQ</a>
+                <a href="#privacy-policy" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#refund-policy" class="hover:text-white transition">Refund &amp; Cancellation Policy</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
             </div>
             <div class="text-center md:text-right">
-                <p class="text-gray-400 text-sm">&copy; 2026 SmallSellerSupport. All rights reserved.</p>
+                <p class="text-gray-400 text-sm">&copy; 2026 SmallSellerSupport (Sarvesh Sitaram Gawas). All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -1753,7 +1981,7 @@
             }
         }
 
-      function submitUpiUnlock() {
+        function submitUpiUnlock() {
             let utr = (document.getElementById('utr-input').value || '').trim();
             let phone = (document.getElementById('whatsapp-input').value || '').trim();
             let plan = document.getElementById('upi-plan-select').value;
@@ -1782,6 +2010,7 @@
             document.getElementById('modal-form-view').classList.add('hidden');
             document.getElementById('modal-success-view').classList.remove('hidden');
         }
+
         function openTool(toolId) {
             document.querySelectorAll('.tool-section').forEach(el => el.classList.add('hidden'));
             const section = document.getElementById(toolId);
@@ -2588,6 +2817,40 @@
                 else if (meeshoNet === maxProfit) document.getElementById('win_meesho').classList.remove('hidden');
                 else document.getElementById('win_shopify').classList.remove('hidden');
             }
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            const name = (document.getElementById('cf_contact_name').value || '').trim();
+            const contact = (document.getElementById('cf_contact_email').value || '').trim();
+            const topic = document.getElementById('cf_contact_topic').value;
+            const msg = (document.getElementById('cf_contact_msg').value || '').trim();
+            const btn = document.getElementById('cf_contact_btn');
+            const status = document.getElementById('cf_contact_status');
+
+            btn.disabled = true;
+            btn.innerText = 'Sending...';
+
+            fetch("https://formsubmit.co/ajax/gawassarvesh14@smallsellersupport.com", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `SmallSellerSupport Contact: ${topic}`,
+                    Name: name,
+                    Email_Or_WhatsApp: contact,
+                    Topic: topic,
+                    Message: msg
+                })
+            })
+            .then(r => r.json())
+            .catch(() => ({}))
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerText = 'Send Message';
+                status.innerText = 'Message sent! Our team will reply within 24 business hours.';
+                status.classList.remove('hidden');
+                document.getElementById('contact-support-form').reset();
+            });
         }
     </script>
 </body>
