@@ -364,6 +364,7 @@
             <div id="tool-container" class="mt-8 sm:mt-10">
 
                 <!-- 0. FREE TOOL: BULK LABEL CROPPER + SKU SORTER (WITH PRO SKU RENAME / EXCEPTION FLAGS) -->
+<!-- 0. FREE TOOL: BULK LABEL CROPPER + SKU SORTER (WITH PRO SKU RENAME / EXCEPTION FLAGS) -->
                 <div id="label-section" class="tool-section hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border-2 border-green-200">
                     <div class="flex justify-between items-center mb-4 border-b pb-4 gap-2">
                         <div class="flex items-center gap-2 flex-wrap">
@@ -384,32 +385,20 @@
                             </div>
                             <div>
                                 <label class="block text-sm font-bold text-gray-800 mb-1">2. Output Layout Mode</label>
-                                <select id="label_platform" class="w-full p-3 bg-white border border-green-200 rounded-xl text-sm outline-none">
-                                    <option value="auto" selected>Smart Auto-Detect — 1 Exact Label Per Page (No Size Restriction)</option>
-                                    <option value="thermal_4x6">Smart Auto-Detect — Fit Each Label to 4×6 Thermal Page</option>
-                                    <option value="a4_4up">Smart Auto-Detect — 4 Labels per A4 Page (Paper Saver)</option>
-                                    <option value="meesho">Manual Preset: Meesho (Top Label 4×6)</option>
-                                    <option value="flipkart">Manual Preset: Flipkart (Label Area 4×6)</option>
-                                    <option value="amazon">Manual Preset: Amazon Easy Ship (Top Half 4×6)</option>
-                                    <option value="sort_only">Keep Original Pages (Only Sort by SKU + Picking List)</option>
+                                <select id="label_platform" class="w-full p-3 bg-white border border-green-200 rounded-xl text-sm font-semibold text-gray-800 outline-none">
+                                    <option value="auto" selected>Smart Auto-Crop (1 Label Per Page — Recommended)</option>
+                                    <option value="a4_4up">4 Labels per A4 Page (Paper Saver)</option>
+                                    <option value="sort_only">Keep Original Pages (Only Sort + Picking List)</option>
                                 </select>
                             </div>
                             <div class="space-y-2 pt-1">
                                 <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
-                                    <input type="checkbox" id="label_stitch_overflow" checked class="w-4 h-4 accent-green-600 rounded">
-                                    Auto-stitch split overflow pages (keeps full border intact)
-                                </label>
-                                <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
                                     <input type="checkbox" id="label_remove_invoice" checked class="w-4 h-4 accent-green-600 rounded">
-                                    Auto-remove attached Tax Invoice
-                                </label>
-                                <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
-                                    <input type="checkbox" id="label_sort_sku" checked class="w-4 h-4 accent-green-600 rounded">
-                                    Sort all labels alphabetically by SKU / Order ID
+                                    Skip Tax Invoices &amp; blank/receipt pages
                                 </label>
                                 <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
                                     <input type="checkbox" id="label_add_summary" checked class="w-4 h-4 accent-green-600 rounded">
-                                    Add Page 1 "Picking Summary" sheet
+                                    Include Page 1 Picking List
                                 </label>
                             </div>
                             <button type="button" id="label_process_btn" onclick="processLabelPDF()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
@@ -444,6 +433,13 @@
                                     <input type="text" id="rename_sku_to" placeholder="New SKU Name" class="p-2 rounded-lg dark-input text-xs sm:w-36">
                                     <button type="button" onclick="applySkuRenameAndRebuild()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Update &amp; PDF</button>
                                 </div>
+                            </div>
+                            <div id="label_single_download_box" class="hidden mt-3 pt-3 border-t border-gray-800">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-bold text-emerald-300">Download Individual Labels Separately (1-by-1)</span>
+                                    <span id="label_single_count" class="text-[10px] text-gray-400">0 items</span>
+                                </div>
+                                <div id="label_single_list" class="max-h-32 overflow-y-auto space-y-1.5 pr-1"></div>
                             </div>
                             <div class="mt-3 pt-3 border-t border-gray-800 text-[11px] text-gray-400 flex items-center gap-2">
                                 <span class="text-green-400">🔒</span> 100% browser-based processing. Customer addresses never leave your device.
@@ -2573,16 +2569,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             return bestGap;
         }
-        function recursiveSplitLabels(ink, imgW, rawBox, textItems, scale, hasTextLayer, depth = 0) {
+      function recursiveSplitLabels(ink, imgW, rawBox, textItems, scale, hasTextLayer, depth = 0) {
             const box = trimInkBox(ink, imgW, rawBox);
             if (!box) return [];
             if (depth >= 4) return [box];
-            const minW = Math.round(135 * scale);
-            const minH = Math.round(95 * scale);
-            const minGapX = Math.round((hasTextLayer ? 6 : 16) * scale);
-            const minGapY = Math.round((hasTextLayer ? 8 : 18) * scale);
-            const vGap = findBestGutter(ink, imgW, box, 'x', minGapX, minW);
-            const hGap = findBestGutter(ink, imgW, box, 'y', minGapY, minH);
+            const minW = Math.round(95 * scale), minH = Math.round(80 * scale);
+            const vGap = findBestGutter(ink, imgW, box, 'x', Math.round((hasTextLayer ? 6 : 10) * scale), minW);
+            const hGap = findBestGutter(ink, imgW, box, 'y', Math.round((hasTextLayer ? 8 : 12) * scale), minH);
             const candidates = [];
             if (vGap) candidates.push({ axis: 'x', gap: vGap });
             if (hGap) candidates.push({ axis: 'y', gap: hGap });
@@ -2624,6 +2617,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             return [box];
         }
+
         function pixelBoxToPdfClip(viewport, imgW, imgH, x0, y0, x1, y1) {
             const cx0 = Math.max(0, x0);
             const cy0 = Math.max(0, y0);
@@ -2638,6 +2632,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 top: Math.max(p1y, p2y)
             };
         }
+
         async function detectLabelsOnPage(jsPage, removeInvoice) {
             const scale = 1.5;
             const viewport = jsPage.getViewport({ scale });
@@ -2934,17 +2929,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 const indices = labelUnits.map(u => u.slices[0].pageIndex);
                 const copied = await outDoc.copyPages(srcDoc, indices);
                 copied.forEach(p => outDoc.addPage(p));
-            } else if (mode === 'auto') {
+            } else {
                 for (const unit of labelUnits) {
                     const nat = getUnitNaturalSize(srcDoc, unit, 5);
                     const outPage = outDoc.addPage([nat.w, nat.h]);
                     await drawLabelUnit(outDoc, srcDoc, unit, outPage, 0, 0, nat.w, nat.h, 5);
-                }
-            } else {
-                const thermalW = 288, thermalH = 432;
-                for (const unit of labelUnits) {
-                    const outPage = outDoc.addPage([thermalW, thermalH]);
-                    await drawLabelUnit(outDoc, srcDoc, unit, outPage, 4, 4, thermalW - 8, thermalH - 8, 4);
                 }
             }
             const pdfBytes = await outDoc.save();
@@ -2995,18 +2984,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return;
             }
             const mode = document.getElementById('label_platform').value;
-            const stitchOverflow = document.getElementById('label_stitch_overflow').checked;
             const removeInvoice = document.getElementById('label_remove_invoice').checked;
-            const sortBySku = document.getElementById('label_sort_sku').checked;
+            const sortBySku = true;
             const addSummary = document.getElementById('label_add_summary').checked;
-            const manualCropMap = {
-                meesho:   { x: 0.02, y: 0.54, w: 0.96, h: 0.44 },
-                flipkart: { x: 0.27, y: 0.52, w: 0.46, h: 0.46 },
-                amazon:   { x: 0.04, y: 0.48, w: 0.92, h: 0.50 }
-            };
             try {
                 btn.disabled = true;
-                btn.innerText = "Scanning & Auto-Detecting...";
+                btn.innerText = "Scanning & Cropping...";
                 statusEl.innerText = "Analyzing pages visually for exact label borders...";
                 const arrayBuffer = await fileInput.files[0].arrayBuffer();
                 const srcDoc = await PDFLib.PDFDocument.load(arrayBuffer);
@@ -3014,8 +2997,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 const totalSrcPages = srcDoc.getPageCount();
                 let labelUnits = [];
                 let skippedPages = 0;
-                let stitchedCount = 0;
-                const useSmartAuto = (mode === 'auto' || mode === 'thermal_4x6' || mode === 'a4_4up');
+                const useSmartAuto = (mode === 'auto' || mode === 'a4_4up');
                 for (let i = 0; i < totalSrcPages; i++) {
                     statusEl.innerText = `Scanning page ${i + 1} of ${totalSrcPages}...`;
                     const jsPage = await pdfJsDoc.getPage(i + 1);
@@ -3023,50 +3005,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         const { labels, continuation, skippedJunk } = await detectLabelsOnPage(jsPage, removeInvoice);
                         skippedPages += skippedJunk;
                         if (continuation) {
-                            if (stitchOverflow && labelUnits.length > 0) {
-                                const prevUnit = labelUnits[labelUnits.length - 1];
-                                const prevSlice = prevUnit.slices[prevUnit.slices.length - 1];
-                                const prevW = prevSlice.clip.right - prevSlice.clip.left;
-                                const contW = continuation.tightClip.right - continuation.tightClip.left;
-                                if (contW >= prevW * 0.65 && contW <= prevW * 1.35) {
-                                    prevUnit.slices.push({ pageIndex: i, clip: continuation.tightClip });
-                                    stitchedCount++;
-                                } else {
-                                    skippedPages++;
-                                }
-                            } else {
-                                skippedPages++;
-                            }
+                            skippedPages++;
                             continue;
                         }
                         for (const lb of labels) {
                             labelUnits.push({ slices: [{ pageIndex: i, clip: lb.tightClip }], sku: lb.sku, qty: lb.qty });
                         }
-                    } else if (mode === 'sort_only') {
-                        const content = await jsPage.getTextContent();
-                        const text = content.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
-                        const { sku, qty } = extractSkuAndQty(text);
-                        labelUnits.push({ slices: [{ pageIndex: i, clip: null }], sku, qty });
                     } else {
                         const content = await jsPage.getTextContent();
                         const text = content.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
                         const { sku, qty } = extractSkuAndQty(text);
-                        const { width, height } = srcDoc.getPage(i).getSize();
-                        const c = manualCropMap[mode] || manualCropMap.meesho;
-                        const clip = { left: width * c.x, bottom: height * c.y, right: width * (c.x + c.w), top: height * (c.y + c.h) };
-                        labelUnits.push({ slices: [{ pageIndex: i, clip }], sku, qty });
+                        labelUnits.push({ slices: [{ pageIndex: i, clip: null }], sku, qty });
                     }
                 }
                 if (labelUnits.length === 0) {
-                    statusEl.innerText = "No shipping labels detected. Try unchecking 'Auto-remove attached Tax Invoice' or choose 'Keep Original Pages'.";
+                    statusEl.innerText = "No labels detected. Try unchecking 'Skip Tax Invoices & blank/receipt pages'.";
                     return;
                 }
+                labelUnits.sort((a, b) => a.sku.localeCompare(b.sku) || b.qty - a.qty);
                 lastProcessedLabelData = { srcDoc, labelUnits, mode, sortBySku, addSummary };
+                renderSingleLabelDownloads(srcDoc, labelUnits);
                 const notes = [];
-                if (stitchedCount > 0) notes.push(`Stitched ${stitchedCount} split overflow page(s)`);
-                if (skippedPages > 0) notes.push(`Removed ${skippedPages} invoice/blank block(s)`);
+                if (skippedPages > 0) notes.push(`Skipped ${skippedPages} blank/invoice page(s)`);
                 const noteStr = notes.length ? ` (${notes.join(', ')})` : '';
-                await buildAndDownloadLabelPdf(srcDoc, labelUnits, mode, sortBySku, addSummary, statusEl, noteStr);
+                await buildAndDownloadLabelPdf(srcDoc, labelUnits, mode, false, addSummary, statusEl, noteStr);
             } catch (err) {
                 console.error(err);
                 statusEl.innerText = "Error reading PDF. Please ensure it is a valid, unprotected shipping label PDF.";
@@ -3074,6 +3036,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 btn.disabled = false;
                 btn.innerText = "Crop, Sort & Download PDF (Free)";
             }
+        }
+
+        function renderSingleLabelDownloads(srcDoc, labelUnits) {
+            const box = document.getElementById('label_single_download_box');
+            const list = document.getElementById('label_single_list');
+            const countEl = document.getElementById('label_single_count');
+            if (!box || !list) return;
+            list.innerHTML = '';
+            labelUnits.forEach((unit, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-gray-800/90 px-2.5 py-1.5 rounded-lg text-xs gap-2';
+                const labelText = document.createElement('span');
+                labelText.className = 'text-gray-200 truncate font-medium';
+                labelText.textContent = `#${idx + 1} • ${unit.sku} (Qty: ${unit.qty})`;
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-2.5 py-1 rounded shrink-0 transition';
+                dlBtn.textContent = 'Download';
+                dlBtn.onclick = () => downloadSingleLabel(idx);
+                row.appendChild(labelText);
+                row.appendChild(dlBtn);
+                list.appendChild(row);
+            });
+            if (countEl) countEl.textContent = `${labelUnits.length} labels`;
+            box.classList.remove('hidden');
+        }
+
+        async function downloadSingleLabel(index) {
+            if (!lastProcessedLabelData || !lastProcessedLabelData.labelUnits[index]) return;
+            const { srcDoc, labelUnits } = lastProcessedLabelData;
+            const unit = labelUnits[index];
+            const outDoc = await PDFLib.PDFDocument.create();
+            const nat = getUnitNaturalSize(srcDoc, unit, 5);
+            const page = outDoc.addPage([nat.w, nat.h]);
+            await drawLabelUnit(outDoc, srcDoc, unit, page, 0, 0, nat.w, nat.h, 5);
+            const pdfBytes = await outDoc.save();
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const cleanSku = String(unit.sku || 'Label').replace(/[^A-Za-z0-9_-]+/g, '_').slice(0, 30);
+            a.href = url;
+            a.download = `Label_${index + 1}_${cleanSku}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
         }
 
         function extractSkuAndQty(text) {
@@ -3103,8 +3111,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (qtyMatch && parseInt(qtyMatch[1], 10) > 0) qty = parseInt(qtyMatch[1], 10);
             return { sku, qty };
         }
-
-        function escapeHtml(str) {
             return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
