@@ -1753,7 +1753,7 @@
             }
         }
 
-       function submitUpiUnlock() {
+      function submitUpiUnlock() {
             let utr = (document.getElementById('utr-input').value || '').trim();
             let phone = (document.getElementById('whatsapp-input').value || '').trim();
             let plan = document.getElementById('upi-plan-select').value;
@@ -1782,11 +1782,6 @@
             document.getElementById('modal-form-view').classList.add('hidden');
             document.getElementById('modal-success-view').classList.remove('hidden');
         }
-            }).then(r => r.json()).catch(e => console.log(e));
-            document.getElementById('modal-form-view').classList.add('hidden');
-            document.getElementById('modal-success-view').classList.remove('hidden');
-        }
-
         function openTool(toolId) {
             document.querySelectorAll('.tool-section').forEach(el => el.classList.add('hidden'));
             const section = document.getElementById(toolId);
