@@ -347,15 +347,28 @@
                             <span class="text-blue-600 font-semibold text-xs sm:text-sm flex items-center">Open Audit Tool →</span>
                         </button>
 
-                        <!-- 11. Bulk CSV Tool -->
-                        <a href="bulk.html" target="_blank" class="block bg-white p-5 rounded-2xl border border-gray-200 hover:border-blue-500 hover:shadow-md transition group sm:col-span-2 lg:col-span-2">
+                        <!-- 11. Bulk CSV Margin Sheet (In-Page) -->
+                        <button type="button" onclick="openTool('bulk-csv-section')" class="text-left w-full bg-white p-5 rounded-2xl border border-gray-200 hover:border-blue-500 hover:shadow-md transition group focus:outline-none">
                             <div class="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-3.5 group-hover:scale-110 transition">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                             </div>
                             <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-1">Bulk CSV Margin Sheet</h4>
-                            <p class="text-xs sm:text-sm text-gray-600 mb-3.5">Upload a catalog CSV to calculate margins across 100+ SKUs at once.</p>
-                            <span class="text-blue-600 font-semibold text-xs sm:text-sm flex items-center">Open Bulk CSV Tool ↗</span>
-                        </a>
+                            <p class="text-xs sm:text-sm text-gray-600 mb-3.5">Upload a catalog CSV to calculate margins across 100+ SKUs right here.</p>
+                            <span class="text-blue-600 font-semibold text-xs sm:text-sm flex items-center">Open Bulk CSV Tool →</span>
+                        </button>
+
+                        <!-- 12. Personalized Thank-You / Insert Card Generator -->
+                        <button type="button" onclick="openTool('insert-card-section')" class="text-left w-full bg-white p-5 rounded-2xl border-2 border-indigo-100 hover:border-blue-500 hover:shadow-md transition group focus:outline-none">
+                            <div class="w-11 h-11 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 mb-3.5 group-hover:scale-110 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="text-base sm:text-lg font-bold text-gray-900">Personalized Insert Cards</h4>
+                                <span class="bg-blue-100 text-blue-700 text-[10px] uppercase font-bold px-1.5 py-0.5 rounded">New</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-600 mb-3.5">Generate printable parcel thank-you &amp; next-order discount cards.</p>
+                            <span class="text-indigo-600 font-semibold text-xs sm:text-sm flex items-center">Create Insert Card →</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -432,6 +445,13 @@
                                     <input type="text" id="rename_sku_to" placeholder="New SKU Name" class="p-2 rounded-lg dark-input text-xs sm:w-36">
                                     <button type="button" onclick="applySkuRenameAndRebuild()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg shrink-0">Update &amp; PDF</button>
                                 </div>
+                            </div>
+                            <div id="label_single_download_box" class="hidden mt-3 pt-3 border-t border-gray-800">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-bold text-emerald-300">Download Individual Labels Separately (1-by-1)</span>
+                                    <span id="label_single_count" class="text-[10px] text-gray-400">0 items</span>
+                                </div>
+                                <div id="label_single_list" class="max-h-32 overflow-y-auto space-y-1.5 pr-1"></div>
                             </div>
                             <div id="label_single_download_box" class="hidden mt-3 pt-3 border-t border-gray-800">
                                 <div class="flex items-center justify-between mb-1.5">
@@ -949,7 +969,7 @@
                     </div>
                 </div>
 
-                <!-- 4. FAKE NDR CATCHER & COD CONFIRMATION SUITE (PRO) -->
+                <!-- 4. FAKE NDR CATCHER & COD SHIELD (PRO) -->
                 <div id="ndr-section" class="tool-section hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border border-indigo-200 relative overflow-hidden">
                     <div class="flex justify-between items-center mb-4 border-b pb-4 relative z-20 gap-2">
                         <div class="flex items-center gap-2 flex-wrap">
@@ -959,7 +979,7 @@
                         <button type="button" onclick="closeTools()" class="text-gray-500 hover:text-red-500 font-bold px-3 py-1.5 bg-gray-100 rounded-lg text-sm shrink-0">✕ Close</button>
                     </div>
                     <div id="info-ndr" class="hidden mb-6 bg-indigo-50 border border-indigo-200 text-indigo-900 p-4 rounded-xl text-sm relative z-20">
-                        <strong>What it does:</strong> Sends personalized WhatsApp messages with your brand name to single or multiple buyers—either verifying fake NDR delivery attempts (YES/NO) or confirming COD orders with an optional advance deposit and next-order discount reward.
+                        <strong>What it does:</strong> Sends personalized WhatsApp messages with your brand name to single or multiple buyers—either checking fake NDR attempts (YES/NO) or confirming COD orders with an advance payment request and next-order discount.
                     </div>
                     <div class="relative">
                         <div class="absolute inset-0 bg-white/85 backdrop-blur-sm z-10 flex flex-col items-center justify-center rounded-2xl pro-lock-overlay p-4 text-center">
@@ -978,7 +998,6 @@
                                         <input type="text" id="ndr_cust_name" placeholder="e.g. Aman" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm" oninput="updateNdrPreview()">
                                     </div>
                                 </div>
-
                                 <div>
                                     <label class="block text-xs font-bold text-gray-700 mb-1">Workflow Mode</label>
                                     <select id="ndr_mode" onchange="toggleNdrModeFields()" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm font-semibold">
@@ -986,12 +1005,10 @@
                                         <option value="cod_advance">COD Order Confirm + Advance + Next-Order Discount</option>
                                     </select>
                                 </div>
-
-                                <!-- NDR Specific Inputs -->
                                 <div id="ndr_fields_box" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-700 mb-1">AWB / Tracking ID</label>
-                                        <input type="text" id="ndr_awb" placeholder="e.g. 57930710259792" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm" oninput="updateNdrPreview()">
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">AWB Tracking Number</label>
+                                        <input type="text" id="ndr_awb" placeholder="e.g. 123456789" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm" oninput="updateNdrPreview()">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-gray-700 mb-1">Message Tone</label>
@@ -1001,10 +1018,8 @@
                                         </select>
                                     </div>
                                 </div>
-
-                                <!-- COD Advance + Next-Order Discount Inputs -->
                                 <div id="cod_advance_box" class="hidden bg-white/90 border border-indigo-200 rounded-xl p-3.5 space-y-3">
-                                    <p class="text-xs font-extrabold text-indigo-800 uppercase">COD Confirmation &amp; Loyalty Offer</p>
+                                    <p class="text-xs font-extrabold text-indigo-800 uppercase">COD Confirmation, Advance &amp; Next-Order Offer</p>
                                     <div class="grid grid-cols-3 gap-2.5">
                                         <div>
                                             <label class="block text-[11px] font-bold text-gray-700 mb-1">Order Amt (₹)</label>
@@ -1016,49 +1031,43 @@
                                         </div>
                                         <div>
                                             <label class="block text-[11px] font-bold text-gray-700 mb-1">Next Discount</label>
-                                            <input type="text" id="cod_next_disc" value="10% OFF" placeholder="e.g. 10% OFF or ₹100 OFF" class="w-full p-2 border rounded-lg outline-none bg-white text-xs" oninput="updateNdrPreview()">
+                                            <input type="text" id="cod_next_disc" value="10% OFF" class="w-full p-2 border rounded-lg outline-none bg-white text-xs" oninput="updateNdrPreview()">
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] font-bold text-gray-700 mb-1">UPI ID / Advance Payment Note</label>
-                                        <input type="text" id="cod_upi_ref" value="paytm.s4roftn@pty" placeholder="UPI ID or payment link" class="w-full p-2 border rounded-lg outline-none bg-white text-xs" oninput="updateNdrPreview()">
+                                        <label class="block text-[11px] font-bold text-gray-700 mb-1">UPI ID / Advance Payment Detail</label>
+                                        <input type="text" id="cod_upi_ref" value="paytm.s4roftn@pty" class="w-full p-2 border rounded-lg outline-none bg-white text-xs" oninput="updateNdrPreview()">
                                     </div>
                                 </div>
-
-                                <!-- Multiple Numbers Input -->
                                 <div>
                                     <div class="flex justify-between items-center mb-1">
                                         <label class="block text-xs font-bold text-gray-700">Customer Phone Number(s) — Single or Multiple *</label>
                                         <span id="ndr_phone_count" class="text-[11px] font-bold text-indigo-700">0 numbers</span>
                                     </div>
                                     <textarea id="ndr_phones" rows="3" placeholder="919876543210&#10;919811223344, 9822334455" class="w-full p-2.5 border rounded-lg outline-none bg-white text-xs font-mono" oninput="updateNdrPhoneQueue()"></textarea>
-                                    <p class="field-hint text-gray-600">Enter 1 number or multiple numbers separated by commas, spaces, or new lines. 10-digit numbers automatically get <code>91</code>.</p>
+                                    <p class="field-hint text-gray-600">Separate multiple numbers with commas, spaces, or new lines. 10-digit numbers auto-prefix <code>91</code>.</p>
                                 </div>
-
-                                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                                <div class="flex flex-col sm:flex-row gap-2.5">
                                     <button type="button" onclick="sendNDRWhatsApp()" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 transition text-sm">
-                                        Open WhatsApp Chat
+                                        Open Verify WhatsApp
                                     </button>
                                     <button type="button" onclick="copyPersonalizedMsg()" id="ndr_copy_btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition text-sm shrink-0">
                                         Copy Message
                                     </button>
                                 </div>
                             </div>
-
                             <div class="bg-gray-900 p-5 sm:p-6 rounded-2xl text-white flex flex-col">
                                 <div class="flex justify-between items-center border-b border-gray-700 pb-2 mb-4 gap-2">
-                                    <h4 class="font-bold text-white text-sm">Personalized WhatsApp Preview</h4>
+                                    <h4 class="font-bold text-white text-sm">WhatsApp Preview</h4>
                                     <span id="ndr_active_brand_badge" class="bg-indigo-500/20 text-indigo-300 text-[10px] font-bold px-2 py-0.5 rounded">SmallSellerSupport</span>
                                 </div>
                                 <div id="ndr_preview_bubble" class="bg-[#075e54] p-3.5 rounded-xl rounded-tl-none text-xs sm:text-sm mb-3 shadow leading-relaxed whitespace-pre-line"></div>
-
                                 <div id="ndr_queue_box" class="hidden mb-3 bg-gray-800/90 border border-gray-700 rounded-xl p-3">
-                                    <p class="text-[11px] font-bold text-emerald-300 mb-1.5">Multi-Number Send Queue (Tap each to launch WhatsApp):</p>
+                                    <p class="text-[11px] font-bold text-emerald-300 mb-1.5">Multi-Number Send Queue:</p>
                                     <div id="ndr_queue_list" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
                                 </div>
-
                                 <div class="mt-auto bg-red-500/10 border border-red-500/30 p-3 rounded-xl">
-                                    <p class="text-xs font-medium text-red-300">Tip: If buyer replies "NO" on an NDR check, save chat proof and raise an NDR dispute on your courier panel immediately. For COD orders, dispatch only after confirmation/advance.</p>
+                                    <p class="text-xs font-medium text-red-300">If the buyer replies "NO", screenshot it and escalate on your courier panel immediately!</p>
                                 </div>
                             </div>
                         </div>
@@ -1617,6 +1626,128 @@
                     </div>
                 </div>
 
+
+                <!-- 14. BULK CSV MARGIN SHEET (IN-PAGE PRO TOOL) -->
+                <div id="bulk-csv-section" class="tool-section hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border border-indigo-200 relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-4 border-b pb-4 relative z-20 gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 flex items-center gap-2">Bulk CSV Margin Sheet <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-xs">PRO</span></h3>
+                            <button type="button" onclick="toggleInfo('info-bulkcsv')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-extrabold px-2.5 py-1 rounded-full transition" aria-label="Toggle plain-English explanation">(@)</button>
+                        </div>
+                        <button type="button" onclick="closeTools()" class="text-gray-500 hover:text-red-500 font-bold px-3 py-1.5 bg-gray-100 rounded-lg text-sm shrink-0">✕ Close</button>
+                    </div>
+                    <div id="info-bulkcsv" class="hidden mb-6 bg-indigo-50 border border-indigo-200 text-indigo-900 p-4 rounded-xl text-sm relative z-20">
+                        <strong>What it does:</strong> Calculates net profit and margin % across multiple SKUs right inside this page—download a sample CSV or upload your catalog CSV.
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-white/85 backdrop-blur-sm z-10 flex flex-col items-center justify-center rounded-2xl pro-lock-overlay p-4 text-center">
+                            <p class="text-lg font-bold text-gray-900 mb-3">Pro Feature Locked</p>
+                            <button type="button" onclick="openProModal('49')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg">Unlock All Pro Tools (Starts ₹49)</button>
+                        </div>
+                        <div class="opacity-30 pointer-events-none pro-inputs space-y-5">
+                            <div class="bg-indigo-50 p-5 rounded-2xl border border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="flex-grow">
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Upload Catalog CSV (SKU, Cost, Shipping, SellingPrice, FeePct)</label>
+                                    <input type="file" id="bulk_csv_file" accept=".csv,text/csv" onchange="handleBulkCsvUpload(event)" class="w-full p-2 bg-white border border-indigo-200 rounded-xl text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white file:font-semibold hover:file:bg-indigo-700 cursor-pointer">
+                                </div>
+                                <div class="flex flex-wrap gap-2 shrink-0">
+                                    <button type="button" onclick="downloadSampleBulkCSV()" class="bg-white hover:bg-gray-100 text-indigo-700 border border-indigo-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">Sample CSV</button>
+                                    <button type="button" onclick="exportBulkResultsCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">Export Results</button>
+                                </div>
+                            </div>
+                            <div class="bg-gray-900 p-5 rounded-2xl text-white overflow-x-auto">
+                                <div class="flex justify-between items-center mb-3 gap-2">
+                                    <h4 class="font-bold text-sm text-white">SKU Margin Results</h4>
+                                    <span id="bulk_csv_count" class="bg-indigo-500/20 text-indigo-300 text-xs font-bold px-2.5 py-1 rounded-full">3 SKUs</span>
+                                </div>
+                                <table class="w-full text-left border-collapse min-w-[600px] text-xs">
+                                    <thead>
+                                        <tr class="text-gray-400 border-b border-gray-700 uppercase">
+                                            <th class="py-2 pr-3">SKU</th>
+                                            <th class="py-2 px-2">Cost (₹)</th>
+                                            <th class="py-2 px-2">Ship (₹)</th>
+                                            <th class="py-2 px-2">Sell Price (₹)</th>
+                                            <th class="py-2 px-2">Fee %</th>
+                                            <th class="py-2 px-2 text-right">Net Profit</th>
+                                            <th class="py-2 pl-2 text-right">Margin %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bulk_csv_tbody" class="divide-y divide-gray-800"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. PERSONALIZED THANK-YOU / INSERT CARD GENERATOR (PRO) -->
+                <div id="insert-card-section" class="tool-section hidden bg-white p-5 sm:p-8 rounded-3xl shadow-xl border border-indigo-200 relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-4 border-b pb-4 relative z-20 gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900 flex items-center gap-2">Personalized Insert Cards <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-xs">PRO</span></h3>
+                            <button type="button" onclick="toggleInfo('info-insertcard')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-extrabold px-2.5 py-1 rounded-full transition" aria-label="Toggle plain-English explanation">(@)</button>
+                        </div>
+                        <button type="button" onclick="closeTools()" class="text-gray-500 hover:text-red-500 font-bold px-3 py-1.5 bg-gray-100 rounded-lg text-sm shrink-0">✕ Close</button>
+                    </div>
+                    <div id="info-insertcard" class="hidden mb-6 bg-indigo-50 border border-indigo-200 text-indigo-900 p-4 rounded-xl text-sm relative z-20">
+                        <strong>What it does:</strong> Creates personalized parcel insert cards with your brand name, buyer name, next-order discount code, and care/exchange note so customers confirm delivery and reorder.
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-white/85 backdrop-blur-sm z-10 flex flex-col items-center justify-center rounded-2xl pro-lock-overlay p-4 text-center">
+                            <p class="text-lg font-bold text-gray-900 mb-3">Pro Feature Locked</p>
+                            <button type="button" onclick="openProModal('49')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg">Unlock All Pro Tools (Starts ₹49)</button>
+                        </div>
+                        <div class="opacity-30 pointer-events-none pro-inputs grid md:grid-cols-2 gap-6 sm:gap-8">
+                            <div class="bg-indigo-50 p-5 sm:p-6 rounded-2xl border border-indigo-100 space-y-3.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Brand Name *</label>
+                                        <input type="text" id="ic_brand" value="SmallSellerSupport" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm" oninput="renderInsertCardPreview()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Buyer Name</label>
+                                        <input type="text" id="ic_buyer" value="Valued Seller" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm" oninput="renderInsertCardPreview()">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Next Order Offer</label>
+                                        <input type="text" id="ic_offer" value="15% OFF Next Order" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm" oninput="renderInsertCardPreview()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 mb-1">Coupon Code</label>
+                                        <input type="text" id="ic_code" value="REPEAT15" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm uppercase" oninput="renderInsertCardPreview()">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Custom Note / Support Contact</label>
+                                    <textarea id="ic_note" rows="2" class="w-full p-2.5 border rounded-lg outline-none bg-white text-sm" oninput="renderInsertCardPreview()">Thank you for trusting us! Message us on WhatsApp before returning if sizing or fit needs help.</textarea>
+                                </div>
+                                <div class="flex gap-2.5 pt-1">
+                                    <button type="button" onclick="printSummaryView()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl text-sm transition">Print Card</button>
+                                    <button type="button" onclick="copyInsertCardText()" id="ic_copy_btn" class="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-4 rounded-xl text-sm transition shrink-0">Copy Text</button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-br from-gray-900 via-indigo-950 to-gray-900 p-6 rounded-2xl text-white flex flex-col justify-between border border-indigo-500/30">
+                                <div>
+                                    <div class="flex justify-between items-center text-xs text-indigo-300 font-bold uppercase tracking-wider mb-3">
+                                        <span id="ic_prev_brand">SmallSellerSupport</span>
+                                        <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Parcel Insert</span>
+                                    </div>
+                                    <h4 id="ic_prev_greeting" class="text-xl font-extrabold text-white mb-2">Hello Valued Seller!</h4>
+                                    <p id="ic_prev_note" class="text-xs sm:text-sm text-gray-200 leading-relaxed mb-4"></p>
+                                </div>
+                                <div class="bg-white/10 border border-white/15 rounded-xl p-4 flex items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-[11px] uppercase text-emerald-300 font-extrabold">Next Order Reward</p>
+                                        <p id="ic_prev_offer" class="text-base font-extrabold text-white">15% OFF Next Order</p>
+                                    </div>
+                                    <span id="ic_prev_code" class="bg-amber-400 text-gray-950 font-black text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider shrink-0">REPEAT15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -1906,83 +2037,84 @@
         </div>
     </section>
 
-    <!-- INSTANT UPI + WHATSAPP ACTIVATION KEY MODAL -->
-    <div id="pro-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex-col items-center justify-center px-4 py-6 overflow-y-auto">
-        <div class="bg-white p-6 sm:p-7 rounded-3xl max-w-md w-full text-left relative shadow-2xl modal-enter my-auto">
-            <button type="button" onclick="closeProModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-            <div id="modal-form-view">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+    <!-- INSTANT UPI + WHATSAPP ACTIVATION KEY MODAL (MOBILE-SAFE STICKY CLOSE) -->
+    <div id="pro-modal" onclick="if(event.target === this) closeProModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto text-left relative shadow-2xl modal-enter">
+            <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm px-5 py-3.5 border-b border-gray-100 flex items-center justify-between rounded-t-3xl">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     </div>
-                    <div>
-                        <h3 class="text-xl font-extrabold text-gray-900">Unlock Pro via UPI</h3>
-                        <p class="text-xs text-gray-500">Pay via UPI → Submit UTR → Get Activation Key on WhatsApp</p>
-                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-gray-900">Unlock Pro via UPI</h3>
                 </div>
-                <!-- Step 1: Select Plan -->
-                <div class="mb-4">
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">1. Choose Your Plan</label>
-                    <select id="upi-plan-select" onchange="renderUpiQr()" class="w-full p-3 border border-gray-300 rounded-xl text-sm font-bold text-gray-900 bg-gray-50 outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="₹49 — 3-Day Full Trial">₹49 — 3-Day Full Trial (All 11 Pro Tools)</option>
-                        <option value="₹199 — 1 Month Pro">₹199 — 1 Month Pro Seller</option>
-                        <option value="₹1,499 — 1 Year Pro">₹1,499 — 1 Year Pro (Save ₹889)</option>
-                    </select>
-                </div>
-                <!-- Step 2: UPI QR Scanner + UPI ID Box -->
-                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-4">
-                    <p class="text-xs font-bold text-blue-800 uppercase mb-2">2. Scan QR or Pay via GPay / PhonePe / Paytm</p>
-                    <div class="bg-white p-2.5 rounded-xl border border-blue-200 w-36 sm:w-40 mx-auto mb-3 shadow-sm">
-                        <img id="upi-qr-img" src="upi-qr1.jpg" alt="Scan to Pay via UPI" class="w-full h-auto rounded-lg object-contain">
-                    </div>
-                    <p id="upi-amount-label" class="text-[11px] font-extrabold text-center text-blue-900 mb-2">Scanning will open ₹49.00 payment</p>
-                    <a id="upi-app-open-btn" href="upi://pay?pa=paytm.s4roftn@pty&pn=Paytm&am=49.00&cu=INR&tn=SSS49%203-Day%20Pro%20Trial" class="block sm:hidden text-center text-xs bg-blue-600 text-white font-bold py-2 rounded-xl mb-2">⚡ Open in PhonePe / GPay / Paytm</a>
-                    <div class="flex items-center justify-between bg-white border border-blue-200 rounded-xl px-3 py-2.5 gap-2">
-                        <span id="merchant-upi-id" class="font-extrabold text-xs sm:text-sm text-gray-900 select-all truncate">paytm.s4roftn@pty</span>
-                        <button type="button" onclick="copyUPI()" id="copy-upi-btn" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg transition shrink-0">Copy UPI</button>
-                    </div>
-                    <p class="text-[11px] text-blue-700 mt-2">After payment, copy the <strong>12-digit UTR / Ref No.</strong> from your UPI receipt.</p>
-                </div>
-                <!-- Step 3: UTR + WhatsApp -->
-                <div class="space-y-3 mb-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">3. 12-Digit UPI UTR / Ref Number *</label>
-                        <input type="text" id="utr-input" maxlength="12" inputmode="numeric" placeholder="e.g. 432618902341" class="w-full p-3 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">4. Your WhatsApp Number *</label>
-                        <input type="tel" id="whatsapp-input" placeholder="+91 99999 00000" class="w-full p-3 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                </div>
-                <button type="button" id="utr-submit-btn" onclick="submitUpiUnlock()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition disabled:opacity-60 disabled:cursor-not-allowed">Submit UTR &amp; Request Key</button>
-
-                <!-- Step 4: Already Have an Activation Key? -->
-                <div class="mt-5 pt-4 border-t border-gray-200">
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Already Paid? Enter Activation Key</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="pro-key-input" placeholder="e.g. SSS49-7319" class="flex-grow p-2.5 border border-gray-300 rounded-xl text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <button type="button" onclick="activateWithKey('pro-key-input')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0">Activate</button>
-                    </div>
-                    <p id="key-error-msg" class="text-xs text-red-600 font-semibold mt-1.5 hidden"></p>
-                </div>
+                <button type="button" onclick="closeProModal()" aria-label="Close modal" class="inline-flex items-center gap-1 bg-gray-100 hover:bg-red-100 text-gray-700 hover:text-red-600 font-bold text-xs px-3 py-1.5 rounded-full transition">
+                    <span>✕</span>
+                    <span>Close</span>
+                </button>
             </div>
-
-            <div id="modal-success-view" class="hidden text-center py-4">
-                <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </div>
-                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">UTR Submitted! ⏳</h3>
-                <p class="text-sm text-gray-600 mb-4">We are verifying your UPI payment. Your personal <strong>Pro Activation Key</strong> will be sent to your WhatsApp within 10–15 minutes once the ₹ payment is confirmed.</p>
-                <p class="text-[11px] text-gray-400 mb-4">If it doesn't arrive in 20 minutes, email <a href="mailto:support@smallsellersupport.com" class="underline">support@smallsellersupport.com</a> with your UTR.</p>
-                <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200 text-left">
-                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Received your key? Enter it here:</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="pro-key-input-2" placeholder="SSS49-XXXX" class="flex-grow p-2.5 border border-gray-300 rounded-xl text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <button type="button" onclick="activateWithKey('pro-key-input-2')" class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0">Unlock</button>
+            <div class="p-5 sm:p-6">
+                <div id="modal-form-view">
+                    <p class="text-xs text-gray-500 mb-4">Pay via UPI → Submit UTR → Get Activation Key on WhatsApp</p>
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">1. Choose Your Plan</label>
+                        <select id="upi-plan-select" onchange="renderUpiQr()" class="w-full p-3 border border-gray-300 rounded-xl text-sm font-bold text-gray-900 bg-gray-50 outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="₹49 — 3-Day Full Trial">₹49 — 3-Day Full Trial (All 11 Pro Tools)</option>
+                            <option value="₹199 — 1 Month Pro">₹199 — 1 Month Pro Seller</option>
+                            <option value="₹1,499 — 1 Year Pro">₹1,499 — 1 Year Pro (Save ₹889)</option>
+                        </select>
                     </div>
-                    <p id="key-error-msg-2" class="text-xs text-red-600 font-semibold mt-1.5 hidden"></p>
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-4">
+                        <p class="text-xs font-bold text-blue-800 uppercase mb-2">2. Scan QR or Pay via GPay / PhonePe / Paytm</p>
+                        <div class="bg-white p-2.5 rounded-xl border border-blue-200 w-36 sm:w-40 mx-auto mb-3 shadow-sm">
+                            <img id="upi-qr-img" src="upi-qr1.jpg" alt="Scan to Pay via UPI" class="w-full h-auto rounded-lg object-contain">
+                        </div>
+                        <p id="upi-amount-label" class="text-[11px] font-extrabold text-center text-blue-900 mb-2">Scanning will open ₹49.00 payment</p>
+                        <a id="upi-app-open-btn" href="upi://pay?pa=paytm.s4roftn@pty&pn=Paytm&am=49.00&cu=INR&tn=SSS49%203-Day%20Pro%20Trial" class="block sm:hidden text-center text-xs bg-blue-600 text-white font-bold py-2 rounded-xl mb-2">⚡ Open in PhonePe / GPay / Paytm</a>
+                        <div class="flex items-center justify-between bg-white border border-blue-200 rounded-xl px-3 py-2.5 gap-2">
+                            <span id="merchant-upi-id" class="font-extrabold text-xs sm:text-sm text-gray-900 select-all truncate">paytm.s4roftn@pty</span>
+                            <button type="button" onclick="copyUPI()" id="copy-upi-btn" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg transition shrink-0">Copy UPI</button>
+                        </div>
+                        <p class="text-[11px] text-blue-700 mt-2">After payment, copy the <strong>12-digit UTR / Ref No.</strong> from your UPI receipt.</p>
+                    </div>
+                    <div class="space-y-3 mb-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">3. 12-Digit UPI UTR / Ref Number *</label>
+                            <input type="text" id="utr-input" maxlength="12" inputmode="numeric" placeholder="e.g. 432618902341" class="w-full p-3 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">4. Your WhatsApp Number *</label>
+                            <input type="tel" id="whatsapp-input" placeholder="+91 99999 00000" class="w-full p-3 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <button type="button" id="utr-submit-btn" onclick="submitUpiUnlock()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition disabled:opacity-60 disabled:cursor-not-allowed">Submit UTR &amp; Request Key</button>
+
+                    <div class="mt-5 pt-4 border-t border-gray-200">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Already Paid? Enter Activation Key</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="pro-key-input" placeholder="e.g. SSS49-7319" class="flex-grow p-2.5 border border-gray-300 rounded-xl text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="button" onclick="activateWithKey('pro-key-input')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0">Activate</button>
+                        </div>
+                        <p id="key-error-msg" class="text-xs text-red-600 font-semibold mt-1.5 hidden"></p>
+                    </div>
+                    <button type="button" onclick="closeProModal()" class="w-full mt-4 py-2.5 text-xs font-bold text-gray-500 hover:text-gray-800 bg-gray-100 rounded-xl transition">Cancel &amp; Go Back</button>
+                </div>
+
+                <div id="modal-success-view" class="hidden text-center py-2">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-gray-900 mb-2">UTR Submitted! ⏳</h3>
+                    <p class="text-sm text-gray-600 mb-4">We are verifying your UPI payment. Your personal <strong>Pro Activation Key</strong> will be sent to your WhatsApp within 10–15 minutes once the ₹ payment is confirmed.</p>
+                    <p class="text-[11px] text-gray-400 mb-4">If it doesn't arrive in 20 minutes, email <a href="mailto:support@smallsellersupport.com" class="underline">support@smallsellersupport.com</a> with your UTR.</p>
+                    <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200 text-left">
+                        <label class="block text-xs font-bold text-gray-700 mb-1.5">Received your key? Enter it here:</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="pro-key-input-2" placeholder="SSS49-XXXX" class="flex-grow p-2.5 border border-gray-300 rounded-xl text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="button" onclick="activateWithKey('pro-key-input-2')" class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0">Unlock</button>
+                        </div>
+                        <p id="key-error-msg-2" class="text-xs text-red-600 font-semibold mt-1.5 hidden"></p>
+                    </div>
+                    <button type="button" onclick="closeProModal()" class="w-full mt-4 py-2.5 text-xs font-bold text-gray-500 hover:text-gray-800 bg-gray-100 rounded-xl transition">Close Window</button>
                 </div>
             </div>
         </div>
@@ -3182,6 +3314,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return out;
         }
 
+        // ==================== FAKE NDR & COD CONFIRMATION WHATSAPP SUITE ====================
+        function toggleNdrModeFields() {
+            const mode = document.getElementById('ndr_mode')?.value || 'ndr_verify';
+            const ndrBox = document.getElementById('ndr_fields_box');
+            const codBox = document.getElementById('cod_advance_box');
+            if (ndrBox) ndrBox.classList.toggle('hidden', mode !== 'ndr_verify');
+            if (codBox) codBox.classList.toggle('hidden', mode !== 'cod_advance');
+            updateNdrPreview();
+        }
+
+        function parseNdrPhones(rawStr) {
+            const tokens = String(rawStr || '').split(/[\s,;\n\r]+/);
+            const seen = new Set();
+            const out = [];
+            for (const tok of tokens) {
+                let digits = tok.replace(/\D/g, '');
+                if (digits.length === 10) digits = '91' + digits;
+                if (digits.length >= 11 && digits.length <= 15 && !seen.has(digits)) {
+                    seen.add(digits);
+                    out.push(digits);
+                }
+            }
+            return out;
+        }
+
         function getNdrMessage() {
             const brand = (document.getElementById('ndr_brand')?.value || '').trim() || 'SmallSellerSupport';
             const custName = (document.getElementById('ndr_cust_name')?.value || '').trim();
@@ -3273,6 +3430,119 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const msg = getNdrMessage();
             navigator.clipboard.writeText(msg).then(() => {
                 const btn = document.getElementById('ndr_copy_btn');
+                if (btn) {
+                    const orig = btn.innerText;
+                    btn.innerText = 'Copied!';
+                    setTimeout(() => { btn.innerText = orig; }, 2000);
+                }
+            });
+        }
+
+        // ==================== BULK CSV & INSERT CARD HELPERS ====================
+        let bulkSkuRows = [
+            { sku: 'KURTI-RED-M', cost: 220, ship: 65, sp: 699, feePct: 7 },
+            { sku: 'SHIRT-BLK-L', cost: 310, ship: 70, sp: 899, feePct: 12 },
+            { sku: 'TEE-WHT-XL',  cost: 150, ship: 60, sp: 499, feePct: 5 }
+        ];
+
+        function initBulkCsvSheet() {
+            const tbody = document.getElementById('bulk_csv_tbody');
+            const countEl = document.getElementById('bulk_csv_count');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            bulkSkuRows.forEach(item => {
+                const feeAmt = item.sp * ((item.feePct || 0) / 100);
+                const netProf = item.sp - item.cost - item.ship - feeAmt;
+                const marginPct = item.sp > 0 ? (netProf / item.sp) * 100 : 0;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-2.5 pr-3 font-bold text-white">${escapeHtml(item.sku)}</td>
+                    <td class="py-2.5 px-2 text-gray-300">₹${item.cost.toFixed(0)}</td>
+                    <td class="py-2.5 px-2 text-gray-300">₹${item.ship.toFixed(0)}</td>
+                    <td class="py-2.5 px-2 text-gray-300">₹${item.sp.toFixed(0)}</td>
+                    <td class="py-2.5 px-2 text-gray-300">${item.feePct}%</td>
+                    <td class="py-2.5 px-2 text-right font-extrabold ${netProf >= 0 ? 'text-emerald-400' : 'text-red-400'}">₹${netProf.toFixed(2)}</td>
+                    <td class="py-2.5 pl-2 text-right font-bold ${marginPct >= 15 ? 'text-emerald-300' : 'text-amber-300'}">${marginPct.toFixed(1)}%</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            if (countEl) countEl.textContent = `${bulkSkuRows.length} SKUs`;
+        }
+
+        function handleBulkCsvUpload(ev) {
+            if (!isProUnlocked) { openProModal('49'); return; }
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const lines = String(e.target.result || '').split(/\r?\n/).filter(l => l.trim());
+                if (lines.length < 2) { alert("CSV must have a header row and at least one SKU row."); return; }
+                const parsed = [];
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
+                    if (cols.length >= 4 && cols[0]) {
+                        parsed.push({
+                            sku: cols[0],
+                            cost: parseFloat(cols[1]) || 0,
+                            ship: parseFloat(cols[2]) || 0,
+                            sp: parseFloat(cols[3]) || 0,
+                            feePct: parseFloat(cols[4]) || 0
+                        });
+                    }
+                }
+                if (parsed.length > 0) {
+                    bulkSkuRows = parsed;
+                    initBulkCsvSheet();
+                } else {
+                    alert("Could not parse any valid rows from CSV.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadSampleBulkCSV() {
+            downloadCSV('SmallSellerSupport_Sample_Catalog.csv', [
+                ['SKU', 'Cost', 'Shipping', 'SellingPrice', 'FeePct'],
+                ['KURTI-RED-M', 220, 65, 699, 7],
+                ['SHIRT-BLK-L', 310, 70, 899, 12],
+                ['TEE-WHT-XL', 150, 60, 499, 5]
+            ]);
+        }
+
+        function exportBulkResultsCSV() {
+            if (!isProUnlocked) { openProModal('49'); return; }
+            const rows = [['SKU', 'Cost (INR)', 'Shipping (INR)', 'Selling Price (INR)', 'Fee %', 'Net Profit (INR)', 'Margin %']];
+            bulkSkuRows.forEach(item => {
+                const feeAmt = item.sp * ((item.feePct || 0) / 100);
+                const netProf = item.sp - item.cost - item.ship - feeAmt;
+                const marginPct = item.sp > 0 ? (netProf / item.sp) * 100 : 0;
+                rows.push([item.sku, item.cost.toFixed(2), item.ship.toFixed(2), item.sp.toFixed(2), item.feePct, netProf.toFixed(2), marginPct.toFixed(1)]);
+            });
+            downloadCSV('SmallSellerSupport_Bulk_Margins.csv', rows);
+        }
+
+        function renderInsertCardPreview() {
+            const brand = (document.getElementById('ic_brand')?.value || '').trim() || 'SmallSellerSupport';
+            const buyer = (document.getElementById('ic_buyer')?.value || '').trim() || 'Valued Seller';
+            const offer = (document.getElementById('ic_offer')?.value || '').trim() || '15% OFF Next Order';
+            const code = ((document.getElementById('ic_code')?.value || '').trim() || 'REPEAT15').toUpperCase();
+            const note = (document.getElementById('ic_note')?.value || '').trim();
+            if (document.getElementById('ic_prev_brand')) document.getElementById('ic_prev_brand').textContent = brand;
+            if (document.getElementById('ic_prev_greeting')) document.getElementById('ic_prev_greeting').textContent = `Hello ${buyer}!`;
+            if (document.getElementById('ic_prev_note')) document.getElementById('ic_prev_note').textContent = note;
+            if (document.getElementById('ic_prev_offer')) document.getElementById('ic_prev_offer').textContent = offer;
+            if (document.getElementById('ic_prev_code')) document.getElementById('ic_prev_code').textContent = code;
+        }
+
+        function copyInsertCardText() {
+            const brand = (document.getElementById('ic_brand')?.value || '').trim() || 'SmallSellerSupport';
+            const buyer = (document.getElementById('ic_buyer')?.value || '').trim() || 'Valued Seller';
+            const offer = (document.getElementById('ic_offer')?.value || '').trim() || '15% OFF Next Order';
+            const code = ((document.getElementById('ic_code')?.value || '').trim() || 'REPEAT15').toUpperCase();
+            const note = (document.getElementById('ic_note')?.value || '').trim();
+            const text = `${brand}\nHello ${buyer}!\n${note}\nNext Order Offer: ${offer} (Code: ${code})`;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('ic_copy_btn');
                 if (btn) {
                     const orig = btn.innerText;
                     btn.innerText = 'Copied!';
@@ -3683,3 +3953,4 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     </script>
 </body>
 </html>
+Upgrading mobile interface modal layout and close controls
