@@ -515,6 +515,26 @@
                                     <option value="2">2 labels per row (2 column sheet - Amazon / Meesho)</option>
                                     <option value="3">3 labels per row (3 column sheet)</option>
                                 </select>
+                                <label class="block text-sm font-bold text-gray-800 mb-1 mt-3">How many labels go down the page?</label>
+                                <select id="label_src_rows" class="w-full p-3 bg-white border border-green-200 rounded-xl text-sm font-semibold text-gray-800 outline-none">
+                                    <option value="0" selected>Auto-detect</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                </select>
+                                <label class="block text-sm font-bold text-gray-800 mb-1 mt-3">Sort the labels by</label>
+                                <select id="label_sort_by" class="w-full p-3 bg-white border border-green-200 rounded-xl text-sm font-semibold text-gray-800 outline-none">
+                                    <option value="sku" selected>SKU / product code (default)</option>
+                                    <option value="pincode">Pincode (route-wise packing)</option>
+                                    <option value="payment">Payment mode (COD first)</option>
+                                    <option value="qty">Quantity (biggest first)</option>
+                                    <option value="name">Customer name (A to Z)</option>
+                                    <option value="order">Order ID</option>
+                                    <option value="none">Do not sort (keep original order)</option>
+                                </select>
                                 <p class="field-hint text-gray-600">If labels from different customers come out stuck together, pick the exact number here.</p>
                             </div>
                             <div class="space-y-2 pt-1">
@@ -526,6 +546,23 @@
                                     <input type="checkbox" id="label_stitch_split" checked class="w-4 h-4 accent-green-600 rounded">
                                     Join labels split across two pages
                                 </label>
+                            </div>
+                            <div id="label_fields_preview" class="hidden bg-white border border-green-200 rounded-xl p-3">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="text-sm font-bold text-gray-800">Detected labels</div>
+                                    <div id="label_fields_badge" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-green-100 text-green-800"></div>
+                                </div>
+                                <div class="overflow-x-auto max-h-64 overflow-y-auto">
+                                    <table class="w-full text-[11px]">
+                                        <thead class="sticky top-0 bg-gray-50">
+                                            <tr class="text-gray-500 text-left">
+                                                <th class="p-1">#</th><th class="p-1">Customer</th><th class="p-1">Order</th>
+                                                <th class="p-1">AWB</th><th class="p-1">Pin</th><th class="p-1">SKU</th><th class="p-1">Qty</th><th class="p-1">Pay</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="label_fields_tbody"></tbody>
+                                    </table>
+                                </div>
                             </div>
                             <button type="button" id="label_process_btn" onclick="processLabelPDF()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
                                 Crop, Sort &amp; Download PDF (Free)
@@ -3452,9 +3489,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (depth >= 4) return [box];
             const minW = Math.round(135 * scale);
             const minH = Math.round(95 * scale);
-            const minGapX = Math.round((hasTextLayer ? 2.5 : 8) * scale);
-            const minGapY = Math.round((hasTextLayer ? 4 : 10) * scale);
-            const tol = hasTextLayer ? 2 : 1;
+            const minGapX = Math.round((hasTextLayer ? 6 : 16) * scale);
+            const minGapY = Math.round((hasTextLayer ? 8 : 18) * scale);
+            const tol = 1;
             const vGap = findBestGutter(ink, imgW, box, 'x', minGapX, minW, tol);
             const hGap = findBestGutter(ink, imgW, box, 'y', minGapY, minH, tol);
             const candidates = [];
@@ -3512,7 +3549,184 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 top: Math.max(p1y, p2y)
             };
         }
-        async function detectLabelsOnPage(jsPage, removeInvoice, srcCols) {
+        // ===== LABEL FIELD PARSER: reads each label and sorts it however you want =====
+        function parseLabelFields_(text) {
+            const t = (text || '').replace(/\s+/g, ' ').trim();
+            const out = { name: '', order: '', awb: '', pin: '', payment: '', qty: 0, items: '' };
+            let m;
+
+            if ((m = t.match(/\b(PREPAID|COD)\b/i))) out.payment = m[1].toUpperCase();
+            if ((m = t.match(/(\d+)\s*[xX]\s*ITEMS?\b/i))) out.qty = parseInt(m[1], 10);
+            if ((m = t.match(/Order\s*(?:ID|No\.?)?\s*:?\s*([A-Z]{2,5}[0-9][A-Z0-9-]{3,})/i))) out.order = m[1].toUpperCase();
+            if (!out.order && (m = t.match(/\b(ORD[0-9A-Z]{5,})\b/i))) out.order = m[1].toUpperCase();
+            if ((m = t.match(/AWB\s*:?\s*([0-9]{8,})/i))) out.awb = m[1];
+            if (!out.awb) {
+                const longRun = t.match(/\b[0-9]{10,14}\b/);
+                if (longRun) out.awb = longRun[0];
+            }
+            const pinMatches = t.match(/\b[1-9][0-9]{5}\b/g);
+            if (pinMatches && pinMatches.length) out.pin = pinMatches[pinMatches.length - 1];
+            if ((m = t.match(/SHIP\s*TO\s*:?\s*([A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){0,2})/))) out.name = m[1].trim();
+            if ((m = t.match(/\b([A-Z]{2,5}-[0-9]{2,4}-[A-Z]{1,3})\b/))) out.items = m[1];
+            return out;
+        }
+
+        function renderLabelFieldsPreview(units) {
+            const box = document.getElementById('label_fields_preview');
+            const tbody = document.getElementById('label_fields_tbody');
+            const badge = document.getElementById('label_fields_badge');
+            if (!box || !tbody) return;
+            tbody.innerHTML = '';
+            let ok = 0;
+            units.forEach(function (u, i) {
+                const f = u.fields || {};
+                if (f.order || f.awb || f.pin) ok++;
+                const tr = document.createElement('tr');
+                if (i % 2) tr.className = 'bg-gray-50';
+                const cells = [
+                    String(i + 1),
+                    f.name || '\u2014',
+                    f.order || '\u2014',
+                    f.awb || '\u2014',
+                    f.pin || '\u2014',
+                    u.sku || '\u2014',
+                    String(u.qty || f.qty || 1),
+                    f.payment || '\u2014'
+                ];
+                cells.forEach(function (v, ci) {
+                    const td = document.createElement('td');
+                    td.className = 'p-1 whitespace-nowrap ' + (ci === 1 ? 'font-semibold text-gray-800' : 'text-gray-600');
+                    td.textContent = v;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            badge.textContent = ok + ' of ' + units.length + ' read';
+            badge.className = 'text-[11px] font-bold px-2 py-1 rounded-lg ' +
+                (units.length && ok === units.length ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800');
+            box.classList.remove('hidden');
+        }
+
+        function sortLabelUnits_(units, key) {
+            const arr = units.slice();
+            const F = function (u) { return u.fields || {}; };
+            const str = function (v) { return String(v == null ? '' : v); };
+            if (key === 'none') return arr;
+            if (key === 'pincode') {
+                arr.sort(function (a, b) {
+                    const pa = str(F(a).pin) || '999999', pb = str(F(b).pin) || '999999';
+                    return pa.localeCompare(pb) || str(a.sku).localeCompare(str(b.sku));
+                });
+            } else if (key === 'order') {
+                arr.sort(function (a, b) { return str(F(a).order).localeCompare(str(F(b).order)); });
+            } else if (key === 'name') {
+                arr.sort(function (a, b) { return str(F(a).name).localeCompare(str(F(b).name)); });
+            } else if (key === 'payment') {
+                arr.sort(function (a, b) {
+                    const ra = str(F(a).payment).toUpperCase() === 'COD' ? 0 : 1;
+                    const rb = str(F(b).payment).toUpperCase() === 'COD' ? 0 : 1;
+                    return ra - rb || str(a.sku).localeCompare(str(b.sku));
+                });
+            } else if (key === 'qty') {
+                arr.sort(function (a, b) { return (b.qty || 0) - (a.qty || 0); });
+            } else {
+                arr.sort(function (a, b) { return str(a.sku).localeCompare(str(b.sku)) || (b.qty || 0) - (a.qty || 0); });
+            }
+            return arr;
+        }
+
+        // ===== SMART GRID: cuts marketplace label sheets on their real grid =====
+        // Rows  = black header bars (AMAZON / STANDARD SURFACE style bands)
+        // Cols  = thin full-height divider lines between labels
+        // Works even when two labels touch with no white gap between them.
+        function detectSmartGrid_(dark, imgW, imgH, scale, forceCols, forceRows) {
+            const minBandH = Math.max(8, Math.round(10 * scale));
+
+            const rowDark = new Float32Array(imgH);
+            for (let y = 0; y < imgH; y++) {
+                let c = 0;
+                const off = y * imgW;
+                for (let x = 0; x < imgW; x++) if (dark[off + x]) c++;
+                rowDark[y] = c / imgW;
+            }
+
+            const bands = [];
+            let run = -1;
+            for (let y = 0; y < imgH; y++) {
+                const hit = rowDark[y] > 0.45;
+                if (hit && run === -1) run = y;
+                else if (!hit && run !== -1) {
+                    if (y - run >= minBandH) bands.push(run);
+                    run = -1;
+                }
+            }
+            if (run !== -1 && imgH - run >= minBandH) bands.push(run);
+
+            let rowCuts;
+            if (forceRows > 1) {
+                rowCuts = [];
+                for (let r = 0; r < forceRows; r++) rowCuts.push(Math.round(imgH * r / forceRows));
+            } else if (forceRows === 1) {
+                rowCuts = [0];
+            } else {
+                rowCuts = bands.slice();
+            }
+            if (!rowCuts.length) return null;
+
+            const colDark = new Float32Array(imgW);
+            for (let x = 0; x < imgW; x++) {
+                let c = 0;
+                for (let y = 0; y < imgH; y++) if (dark[y * imgW + x]) c++;
+                colDark[x] = c / imgH;
+            }
+            const edge = Math.max(3, Math.round(imgW * 0.03));
+            const dividers = [];
+            let drun = -1;
+            for (let x = 0; x < imgW; x++) {
+                const hit = colDark[x] > 0.85 && x > edge && x < imgW - edge;
+                if (hit && drun === -1) drun = x;
+                else if (!hit && drun !== -1) {
+                    if (x - drun <= Math.max(4, Math.round(6 * scale))) dividers.push(Math.round((drun + x - 1) / 2));
+                    drun = -1;
+                }
+            }
+            if (drun !== -1 && drun > edge && drun < imgW - edge &&
+                (imgW - drun) <= Math.max(4, Math.round(6 * scale))) {
+                dividers.push(Math.round((drun + imgW - 1) / 2));
+            }
+
+            let xCuts;
+            if (forceCols > 1) {
+                xCuts = [];
+                for (let c = 1; c < forceCols; c++) xCuts.push(Math.round(imgW * c / forceCols));
+            } else if (forceCols === 1) {
+                xCuts = [];
+            } else {
+                xCuts = dividers.slice();
+            }
+
+            function dedupe(arr, minGap) {
+                const out = [];
+                arr.slice().sort((a, b) => a - b).forEach(function (v) {
+                    if (!out.length || v - out[out.length - 1] > minGap) out.push(v);
+                });
+                return out;
+            }
+            const ys = dedupe([0].concat(rowCuts, [imgH - 1]), Math.max(10, Math.round(18 * scale)));
+            const xs = dedupe([0].concat(xCuts, [imgW - 1]), Math.max(6, Math.round(10 * scale)));
+            if (ys.length < 2 || xs.length < 2) return null;
+
+            const cells = [];
+            for (let r = 0; r < ys.length - 1; r++) {
+                for (let c = 0; c < xs.length - 1; c++) {
+                    if (ys[r + 1] - ys[r] < 20 || xs[c + 1] - xs[c] < 20) continue;
+                    cells.push({ x0: xs[c], y0: ys[r], x1: xs[c + 1], y1: ys[r + 1] });
+                }
+            }
+            return cells.length ? cells : null;
+        }
+
+        async function detectLabelsOnPage(jsPage, removeInvoice, srcCols, srcRows) {
             const scale = 1.5;
             const viewport = jsPage.getViewport({ scale });
             const canvas = document.createElement('canvas');
@@ -3526,10 +3740,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             await jsPage.render({ canvasContext: ctx, viewport }).promise;
             const imgData = ctx.getImageData(0, 0, imgW, imgH).data;
             const ink = new Uint8Array(imgW * imgH);
+            const dark = new Uint8Array(imgW * imgH);
             for (let i = 0, p = 0; i < imgData.length; i += 4, p++) {
-                if (imgData[i] < 242 || imgData[i + 1] < 242 || imgData[i + 2] < 242) {
-                    ink[p] = 1;
-                }
+                const L = (imgData[i] * 299 + imgData[i + 1] * 587 + imgData[i + 2] * 114) / 1000;
+                if (imgData[i] < 242 || imgData[i + 1] < 242 || imgData[i + 2] < 242) ink[p] = 1;
+                if (L < 80) dark[p] = 1;
             }
             const content = await jsPage.getTextContent();
             const textItems = [];
@@ -3554,20 +3769,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (removeInvoice && hasTextLayer && looksLikeInvoiceOnly(fullText)) {
                 return { labels: [], continuation: null, skippedJunk: 1 };
             }
-            let rawRegions;
-            const forceCols = parseInt(srcCols || '0', 10) || 0;
-            if (forceCols > 1) {
-                rawRegions = [];
-                const totalW = fullInkBox.x1 - fullInkBox.x0 + 1;
-                for (let c = 0; c < forceCols; c++) {
-                    const px0 = fullInkBox.x0 + Math.floor(totalW * c / forceCols);
-                    const px1 = fullInkBox.x0 + Math.ceil(totalW * (c + 1) / forceCols) - 1;
-                    const sub = trimInkBox(ink, imgW, { x0: px0, y0: fullInkBox.y0, x1: px1, y1: fullInkBox.y1 });
-                    if (!sub) continue;
-                    rawRegions.push(...recursiveSplitLabels(ink, imgW, sub, textItems, scale, hasTextLayer, 1));
+            function cellsToRegions(cells) {
+                const out = [];
+                if (!cells) return out;
+                for (const cell of cells) {
+                    const tb = trimInkBox(ink, imgW, cell);
+                    if (!tb) continue;
+                    if ((tb.x1 - tb.x0) < 40 * scale || (tb.y1 - tb.y0) < 30 * scale) continue;
+                    out.push(tb);
                 }
-            } else {
-                rawRegions = recursiveSplitLabels(ink, imgW, { x0: 0, y0: 0, x1: imgW - 1, y1: imgH - 1 }, textItems, scale, hasTextLayer, 0);
+                return out;
+            }
+
+            const forceCols = parseInt(srcCols || '0', 10) || 0;
+            const forceRows = parseInt(srcRows || '0', 10) || 0;
+            let rawRegions = [];
+            let usedSmartGrid = false;
+
+            if (forceCols > 1 || forceRows > 1) {
+                rawRegions = cellsToRegions(detectSmartGrid_(dark, imgW, imgH, scale, forceCols, forceRows));
+                usedSmartGrid = rawRegions.length > 0;
+            }
+            if (!usedSmartGrid) {
+                rawRegions = cellsToRegions(detectSmartGrid_(dark, imgW, imgH, scale, 0, 0));
+                usedSmartGrid = rawRegions.length > 0;
+            }
+            if (!usedSmartGrid) {
+                if (forceCols > 1) {
+                    rawRegions = [];
+                    const totalW = fullInkBox.x1 - fullInkBox.x0 + 1;
+                    for (let c = 0; c < forceCols; c++) {
+                        const px0 = fullInkBox.x0 + Math.floor(totalW * c / forceCols);
+                        const px1 = fullInkBox.x0 + Math.ceil(totalW * (c + 1) / forceCols) - 1;
+                        const sub = trimInkBox(ink, imgW, { x0: px0, y0: fullInkBox.y0, x1: px1, y1: fullInkBox.y1 });
+                        if (!sub) continue;
+                        rawRegions.push(...recursiveSplitLabels(ink, imgW, sub, textItems, scale, hasTextLayer, 1));
+                    }
+                } else {
+                    rawRegions = recursiveSplitLabels(ink, imgW, { x0: 0, y0: 0, x1: imgW - 1, y1: imgH - 1 }, textItems, scale, hasTextLayer, 0);
+                }
             }
             const labels = [];
             let skippedJunk = 0;
@@ -3577,7 +3817,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     skippedJunk++;
                     continue;
                 }
-                if (removeInvoice && hasTextLayer) {
+                if (!usedSmartGrid && removeInvoice && hasTextLayer) {
                     const regH = reg.y1 - reg.y0;
                     if (regH > 260 * scale) {
                         let cutY = null;
@@ -3607,7 +3847,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 }
                 const tightClip = pixelBoxToPdfClip(viewport, imgW, imgH, reg.x0, reg.y0, reg.x1, reg.y1);
                 const { sku, qty } = extractSkuAndQty(regText || fullText);
+                const fields = parseLabelFields_(regText || fullText);
+                if (!fields.qty && qty) fields.qty = qty;
                 labels.push({
+                    fields,
                     tightClip, sku, qty,
                     touchesTop: reg.y0 <= 6 * scale,
                     touchesBottom: reg.y1 >= imgH - 6 * scale
@@ -3776,9 +4019,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
 
         async function buildAndDownloadLabelPdf(srcDoc, labelUnits, mode, sortBySku, addSummary, statusEl, extraNote) {
-            if (sortBySku) {
-                labelUnits.sort((a, b) => a.sku.localeCompare(b.sku) || b.qty - a.qty);
-            }
+            const sortEl = document.getElementById('label_sort_by');
+            labelUnits = sortLabelUnits_(labelUnits, sortEl ? sortEl.value : 'sku');
             const { skuCounts, sortedSkus, totalUnits } = renderPickingTableAndExceptions(labelUnits);
             statusEl.innerText = "Building complete, unbroken label pages...";
             const outDoc = await PDFLib.PDFDocument.create();
@@ -3949,6 +4191,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const mode = document.getElementById('label_platform').value, removeInvoice = document.getElementById('label_remove_invoice').checked, sortBySku = true, addSummary = document.getElementById('label_add_summary').checked;
             const srcColsEl = document.getElementById('label_src_cols');
             const srcCols = srcColsEl ? srcColsEl.value : '0';
+            const srcRowsEl = document.getElementById('label_src_rows');
+            const srcRows = srcRowsEl ? srcRowsEl.value : '0';
             try {
                 btn.disabled = true; btn.innerText = "Scanning & Cropping...";
                 const arrayBuffer = await fileInput.files[0].arrayBuffer(), srcDoc = await PDFLib.PDFDocument.load(arrayBuffer), pdfJsDoc = await pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
@@ -3962,7 +4206,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     statusEl.innerText = `Scanning page ${i + 1} of ${totalSrcPages}...`;
                     const jsPage = await pdfJsDoc.getPage(i + 1);
                     if (useSmartAuto) {
-                        const { labels, continuation, skippedJunk } = await detectLabelsOnPage(jsPage, removeInvoice, srcCols);
+                        const { labels, continuation, skippedJunk } = await detectLabelsOnPage(jsPage, removeInvoice, srcCols, srcRows);
                         skippedPages += skippedJunk;
                         if (continuation) {
                             if (doStitch && pendingOpen) {
@@ -3990,7 +4234,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                                     continue;
                                 }
                                 firstOnPage = false;
-                                const unit = { slices: [slice], sku: lb.sku, qty: lb.qty };
+                                const unit = { slices: [slice], sku: lb.sku, qty: lb.qty, fields: lb.fields || {} };
                                 labelUnits.push(unit);
                                 lastUnitOnPage = unit;
                             }
@@ -4006,8 +4250,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 labelUnits.sort((a, b) => a.sku.localeCompare(b.sku) || b.qty - a.qty);
                 lastProcessedLabelData = { srcDoc, labelUnits, mode, sortBySku, addSummary };
                 renderSingleLabelDownloads(srcDoc, labelUnits);
+                renderLabelFieldsPreview(labelUnits);
                 const notes = [];
-                if (skippedPages > 0) notes.push(`Skipped ${skippedPages} blank/invoice page(s)`);
+                const readOk = labelUnits.filter(u => u.fields && (u.fields.order || u.fields.awb || u.fields.pin)).length;
+                notes.push(`${labelUnits.length} labels, ${readOk} fully read`);
+                if (skippedPages > 0) notes.push(`skipped ${skippedPages} blank/invoice page`);
                 if (stitchedCount > 0) notes.push(`Joined ${stitchedCount} label part(s) split across pages`);
                 await buildAndDownloadLabelPdf(srcDoc, labelUnits, mode, false, addSummary, statusEl, notes.length ? ` (${notes.join(', ')})` : '');
             } catch (err) {
