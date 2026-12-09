@@ -506,6 +506,18 @@
                                     <input type="checkbox" id="label_add_summary" checked class="w-4 h-4 accent-green-600 rounded">
                                     Include Page 1 Picking List
                                 </label>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-800 mb-1">How many labels sit side by side on the original sheet?</label>
+                                <select id="label_src_cols" class="w-full p-3 bg-white border border-green-200 rounded-xl text-sm font-semibold text-gray-800 outline-none">
+                                    <option value="0" selected>Auto-detect (try this first)</option>
+                                    <option value="1">1 label per row (single column)</option>
+                                    <option value="2">2 labels per row (2 column sheet - Amazon / Meesho)</option>
+                                    <option value="3">3 labels per row (3 column sheet)</option>
+                                </select>
+                                <p class="field-hint text-gray-600">If labels from different customers come out stuck together, pick the exact number here.</p>
+                            </div>
+                            <div class="space-y-2 pt-1">
                                 <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
                                     <input type="checkbox" id="label_cut_guides" checked class="w-4 h-4 accent-green-600 rounded">
                                     Add cut guide lines around each label
@@ -3385,7 +3397,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (count < 20) return null;
             return { x0: minX, y0: minY, x1: maxX, y1: maxY, inkCount: count };
         }
-        function findBestGutter(ink, imgW, box, axis, minGapPx, minSidePx) {
+        function findBestGutter(ink, imgW, box, axis, minGapPx, minSidePx, inkTol) {
+            const tol = (inkTol === undefined) ? 1 : inkTol;
             const start = axis === 'x' ? box.x0 : box.y0;
             const end   = axis === 'x' ? box.x1 : box.y1;
             const span  = end - start;
@@ -3413,7 +3426,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                         }
                     }
                 }
-                if (inkHits <= 1) {
+                if (inkHits <= tol) {
                     if (runStart === -1) runStart = pos;
                 } else {
                     if (runStart !== -1) {
@@ -3439,10 +3452,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (depth >= 4) return [box];
             const minW = Math.round(135 * scale);
             const minH = Math.round(95 * scale);
-            const minGapX = Math.round((hasTextLayer ? 6 : 16) * scale);
-            const minGapY = Math.round((hasTextLayer ? 8 : 18) * scale);
-            const vGap = findBestGutter(ink, imgW, box, 'x', minGapX, minW);
-            const hGap = findBestGutter(ink, imgW, box, 'y', minGapY, minH);
+            const minGapX = Math.round((hasTextLayer ? 2.5 : 8) * scale);
+            const minGapY = Math.round((hasTextLayer ? 4 : 10) * scale);
+            const tol = hasTextLayer ? 2 : 1;
+            const vGap = findBestGutter(ink, imgW, box, 'x', minGapX, minW, tol);
+            const hGap = findBestGutter(ink, imgW, box, 'y', minGapY, minH, tol);
             const candidates = [];
             if (vGap) candidates.push({ axis: 'x', gap: vGap });
             if (hGap) candidates.push({ axis: 'y', gap: hGap });
@@ -3498,7 +3512,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 top: Math.max(p1y, p2y)
             };
         }
-        async function detectLabelsOnPage(jsPage, removeInvoice) {
+        async function detectLabelsOnPage(jsPage, removeInvoice, srcCols) {
             const scale = 1.5;
             const viewport = jsPage.getViewport({ scale });
             const canvas = document.createElement('canvas');
@@ -3540,7 +3554,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (removeInvoice && hasTextLayer && looksLikeInvoiceOnly(fullText)) {
                 return { labels: [], continuation: null, skippedJunk: 1 };
             }
-            const rawRegions = recursiveSplitLabels(ink, imgW, { x0: 0, y0: 0, x1: imgW - 1, y1: imgH - 1 }, textItems, scale, hasTextLayer, 0);
+            let rawRegions;
+            const forceCols = parseInt(srcCols || '0', 10) || 0;
+            if (forceCols > 1) {
+                rawRegions = [];
+                const totalW = fullInkBox.x1 - fullInkBox.x0 + 1;
+                for (let c = 0; c < forceCols; c++) {
+                    const px0 = fullInkBox.x0 + Math.floor(totalW * c / forceCols);
+                    const px1 = fullInkBox.x0 + Math.ceil(totalW * (c + 1) / forceCols) - 1;
+                    const sub = trimInkBox(ink, imgW, { x0: px0, y0: fullInkBox.y0, x1: px1, y1: fullInkBox.y1 });
+                    if (!sub) continue;
+                    rawRegions.push(...recursiveSplitLabels(ink, imgW, sub, textItems, scale, hasTextLayer, 1));
+                }
+            } else {
+                rawRegions = recursiveSplitLabels(ink, imgW, { x0: 0, y0: 0, x1: imgW - 1, y1: imgH - 1 }, textItems, scale, hasTextLayer, 0);
+            }
             const labels = [];
             let skippedJunk = 0;
             for (let reg of rawRegions) {
@@ -3919,6 +3947,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const fileInput = document.getElementById('label_pdf_file'), statusEl = document.getElementById('label_status'), btn = document.getElementById('label_process_btn');
             if (!fileInput.files || !fileInput.files[0]) { statusEl.innerText = "Please select a PDF file first."; return; }
             const mode = document.getElementById('label_platform').value, removeInvoice = document.getElementById('label_remove_invoice').checked, sortBySku = true, addSummary = document.getElementById('label_add_summary').checked;
+            const srcColsEl = document.getElementById('label_src_cols');
+            const srcCols = srcColsEl ? srcColsEl.value : '0';
             try {
                 btn.disabled = true; btn.innerText = "Scanning & Cropping...";
                 const arrayBuffer = await fileInput.files[0].arrayBuffer(), srcDoc = await PDFLib.PDFDocument.load(arrayBuffer), pdfJsDoc = await pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
@@ -3932,7 +3962,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     statusEl.innerText = `Scanning page ${i + 1} of ${totalSrcPages}...`;
                     const jsPage = await pdfJsDoc.getPage(i + 1);
                     if (useSmartAuto) {
-                        const { labels, continuation, skippedJunk } = await detectLabelsOnPage(jsPage, removeInvoice);
+                        const { labels, continuation, skippedJunk } = await detectLabelsOnPage(jsPage, removeInvoice, srcCols);
                         skippedPages += skippedJunk;
                         if (continuation) {
                             if (doStitch && pendingOpen) {
