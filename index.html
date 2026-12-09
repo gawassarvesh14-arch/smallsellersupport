@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -488,9 +487,14 @@
                             <div>
                                 <label class="block text-sm font-bold text-gray-800 mb-1">2. Output Layout Mode</label>
                                 <select id="label_platform" class="w-full p-3 bg-white border border-green-200 rounded-xl text-sm font-semibold text-gray-800 outline-none">
-                                    <option value="auto" selected>Smart Auto-Crop (1 Label Per Page — Recommended)</option>
-                                    <option value="a4_4up">4 Labels per A4 Page (Paper Saver)</option>
-                                    <option value="sort_only">Keep Original Pages (Only Sort + Picking List)</option>
+                                    <option value="auto" selected>Smart Auto-Crop — 1 label per page, exact label size (recommended)</option>
+                                    <option value="a4_1up">A4 · 1 label per sheet (full size, cut guides)</option>
+                                    <option value="a4_2up">A4 · 2 labels per sheet (cut in half)</option>
+                                    <option value="a4_4up">A4 · 4 labels per sheet (paper saver)</option>
+                                    <option value="a4_6up">A4 · 6 labels per sheet (2 x 3)</option>
+                                    <option value="a4_8up">A4 · 8 labels per sheet (2 x 4, smallest)</option>
+                                    <option value="thermal">Thermal 4 x 6 inch (100 x 150 mm roll)</option>
+                                    <option value="sort_only">Keep original pages (only sort + picking list)</option>
                                 </select>
                             </div>
                             <div class="space-y-2 pt-1">
@@ -501,6 +505,14 @@
                                 <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
                                     <input type="checkbox" id="label_add_summary" checked class="w-4 h-4 accent-green-600 rounded">
                                     Include Page 1 Picking List
+                                </label>
+                                <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
+                                    <input type="checkbox" id="label_cut_guides" checked class="w-4 h-4 accent-green-600 rounded">
+                                    Add cut guide lines around each label
+                                </label>
+                                <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer">
+                                    <input type="checkbox" id="label_stitch_split" checked class="w-4 h-4 accent-green-600 rounded">
+                                    Join labels split across two pages
                                 </label>
                             </div>
                             <button type="button" id="label_process_btn" onclick="processLabelPDF()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
@@ -3567,7 +3579,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 }
                 const tightClip = pixelBoxToPdfClip(viewport, imgW, imgH, reg.x0, reg.y0, reg.x1, reg.y1);
                 const { sku, qty } = extractSkuAndQty(regText || fullText);
-                labels.push({ tightClip, sku, qty });
+                labels.push({
+                    tightClip, sku, qty,
+                    touchesTop: reg.y0 <= 6 * scale,
+                    touchesBottom: reg.y1 >= imgH - 6 * scale
+                });
             }
             return { labels, continuation: null, skippedJunk };
         }
@@ -3763,22 +3779,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     y -= 16;
                 }
             }
-            if (mode === 'a4_4up') {
-                const a4W = 595, a4H = 842, pad = 14;
-                const cellW = (a4W - pad * 3) / 2;
-                const cellH = (a4H - pad * 3) / 2;
-                for (let idx = 0; idx < labelUnits.length; idx += 4) {
-                    const sheet = outDoc.addPage([a4W, a4H]);
-                    const batch = labelUnits.slice(idx, idx + 4);
-                    for (let b = 0; b < batch.length; b++) {
-                        const col = b % 2;
-                        const row = Math.floor(b / 2);
-                        const xPos = pad + col * (cellW + pad);
-                        const yPos = a4H - pad - (row + 1) * cellH - row * pad;
-                        await drawLabelUnit(outDoc, srcDoc, batch[b], sheet, xPos, yPos, cellW, cellH, 4);
-                    }
+            const GRIDS = {
+                a4_1up:  { w: 595, h: 842, cols: 1, rows: 1 },
+                a4_2up:  { w: 595, h: 842, cols: 1, rows: 2 },
+                a4_4up:  { w: 595, h: 842, cols: 2, rows: 2 },
+                a4_6up:  { w: 595, h: 842, cols: 2, rows: 3 },
+                a4_8up:  { w: 595, h: 842, cols: 2, rows: 4 },
+                thermal: { w: 288, h: 432, cols: 1, rows: 1 }
+            };
+            const guideChk = document.getElementById('label_cut_guides');
+            const wantGuides = !(guideChk && !guideChk.checked);
+
+            function drawCutGuides(page, x, y, w, h) {
+                const grey = PDFLib.rgb(0.72, 0.75, 0.79);
+                const dark = PDFLib.rgb(0.42, 0.46, 0.52);
+                page.drawRectangle({ x, y, width: w, height: h, borderColor: grey, borderWidth: 0.6, borderDashArray: [3, 3] });
+                const t = 9;
+                const ticks = [
+                    [x, y, t, 0], [x, y, 0, t],
+                    [x + w, y, -t, 0], [x + w, y, 0, t],
+                    [x, y + h, t, 0], [x, y + h, 0, -t],
+                    [x + w, y + h, -t, 0], [x + w, y + h, 0, -t]
+                ];
+                for (const k of ticks) {
+                    page.drawLine({ start: { x: k[0], y: k[1] }, end: { x: k[0] + k[2], y: k[1] + k[3] }, thickness: 0.8, color: dark });
                 }
-            } else if (mode === 'sort_only') {
+            }
+
+            if (mode === 'sort_only') {
                 const indices = labelUnits.map(u => u.slices[0].pageIndex);
                 const copied = await outDoc.copyPages(srcDoc, indices);
                 copied.forEach(p => outDoc.addPage(p));
@@ -3787,12 +3815,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     const nat = getUnitNaturalSize(srcDoc, unit, 5);
                     const outPage = outDoc.addPage([nat.w, nat.h]);
                     await drawLabelUnit(outDoc, srcDoc, unit, outPage, 0, 0, nat.w, nat.h, 5);
+                    if (wantGuides) drawCutGuides(outPage, 0.6, 0.6, nat.w - 1.2, nat.h - 1.2);
                 }
             } else {
-                const thermalW = 288, thermalH = 432;
-                for (const unit of labelUnits) {
-                    const outPage = outDoc.addPage([thermalW, thermalH]);
-                    await drawLabelUnit(outDoc, srcDoc, unit, outPage, 4, 4, thermalW - 8, thermalH - 8, 4);
+                const g = GRIDS[mode] || GRIDS.a4_4up;
+                const pad = (mode === 'thermal') ? 6 : 12;
+                const cellW = (g.w - pad * (g.cols + 1)) / g.cols;
+                const cellH = (g.h - pad * (g.rows + 1)) / g.rows;
+                const perSheet = g.cols * g.rows;
+                for (let idx = 0; idx < labelUnits.length; idx += perSheet) {
+                    const sheet = outDoc.addPage([g.w, g.h]);
+                    const batch = labelUnits.slice(idx, idx + perSheet);
+                    for (let b = 0; b < batch.length; b++) {
+                        const col = b % g.cols;
+                        const row = Math.floor(b / g.cols);
+                        const xPos = pad + col * (cellW + pad);
+                        const yPos = g.h - pad - (row + 1) * cellH - row * pad;
+                        await drawLabelUnit(outDoc, srcDoc, batch[b], sheet, xPos, yPos, cellW, cellH, 4);
+                        if (wantGuides) drawCutGuides(sheet, xPos, yPos, cellW, cellH);
+                    }
                 }
             }
             const pdfBytes = await outDoc.save();
@@ -3882,15 +3923,49 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 btn.disabled = true; btn.innerText = "Scanning & Cropping...";
                 const arrayBuffer = await fileInput.files[0].arrayBuffer(), srcDoc = await PDFLib.PDFDocument.load(arrayBuffer), pdfJsDoc = await pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
                 const totalSrcPages = srcDoc.getPageCount(); let labelUnits = [], skippedPages = 0;
-                const useSmartAuto = (mode === 'auto' || mode === 'a4_4up');
+                const useSmartAuto = (mode !== 'sort_only');
+                let pendingOpen = null;
+                let stitchedCount = 0;
+                const stitchChk = document.getElementById('label_stitch_split');
+                const doStitch = !(stitchChk && !stitchChk.checked);
                 for (let i = 0; i < totalSrcPages; i++) {
                     statusEl.innerText = `Scanning page ${i + 1} of ${totalSrcPages}...`;
                     const jsPage = await pdfJsDoc.getPage(i + 1);
                     if (useSmartAuto) {
                         const { labels, continuation, skippedJunk } = await detectLabelsOnPage(jsPage, removeInvoice);
                         skippedPages += skippedJunk;
-                        if (continuation) { skippedPages++; continue; }
-                        labels.forEach(lb => labelUnits.push({ slices: [{ pageIndex: i, clip: lb.tightClip }], sku: lb.sku, qty: lb.qty }));
+                        if (continuation) {
+                            if (doStitch && pendingOpen) {
+                                pendingOpen.slices.push({ pageIndex: i, clip: continuation.tightClip });
+                                stitchedCount++;
+                            } else {
+                                skippedPages++;
+                            }
+                            continue;
+                        }
+                        if (labels.length === 0) {
+                            pendingOpen = null;
+                        } else {
+                            let lastUnitOnPage = null;
+                            let firstOnPage = true;
+                            for (const lb of labels) {
+                                const slice = { pageIndex: i, clip: lb.tightClip };
+                                if (doStitch && pendingOpen && firstOnPage && lb.touchesTop) {
+                                    pendingOpen.slices.push(slice);
+                                    if (lb.qty && !pendingOpen.qty) pendingOpen.qty = lb.qty;
+                                    if (!pendingOpen.sku && lb.sku) pendingOpen.sku = lb.sku;
+                                    stitchedCount++;
+                                    lastUnitOnPage = pendingOpen;
+                                    firstOnPage = false;
+                                    continue;
+                                }
+                                firstOnPage = false;
+                                const unit = { slices: [slice], sku: lb.sku, qty: lb.qty };
+                                labelUnits.push(unit);
+                                lastUnitOnPage = unit;
+                            }
+                            pendingOpen = labels[labels.length - 1].touchesBottom ? lastUnitOnPage : null;
+                        }
                     } else {
                         const text = (await jsPage.getTextContent()).items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
                         const { sku, qty } = extractSkuAndQty(text);
@@ -3903,6 +3978,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 renderSingleLabelDownloads(srcDoc, labelUnits);
                 const notes = [];
                 if (skippedPages > 0) notes.push(`Skipped ${skippedPages} blank/invoice page(s)`);
+                if (stitchedCount > 0) notes.push(`Joined ${stitchedCount} label part(s) split across pages`);
                 await buildAndDownloadLabelPdf(srcDoc, labelUnits, mode, false, addSummary, statusEl, notes.length ? ` (${notes.join(', ')})` : '');
             } catch (err) {
                 console.error(err); statusEl.innerText = "Error reading PDF.";
@@ -5129,5 +5205,134 @@ ${nm}`;
         </div>
     </footer>
 
+
+<!-- ================= SUPPORT / LEAD CAPTURE WIDGET ================= -->
+<div id="sss-support-root" style="position:fixed;right:16px;bottom:20px;z-index:60;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+
+  <!-- Popover -->
+  <div id="sss-support-panel" style="display:none;position:absolute;right:0;bottom:76px;width:min(340px,calc(100vw - 32px));background:#ffffff;border:1px solid #E5E7EB;border-radius:18px;box-shadow:0 20px 50px -12px rgba(0,0,0,.28);overflow:hidden;">
+
+    <div style="background:linear-gradient(135deg,#065F46,#10B981);padding:16px 18px;">
+      <div style="color:#ffffff;font-weight:800;font-size:15px;line-height:1.3;">Free settlement check</div>
+      <div style="color:#D1FAE5;font-size:12.5px;margin-top:4px;line-height:1.45;">Send your payout sheet. I'll check it line by line and tell you what was deducted wrongly. No charge, no login.</div>
+    </div>
+
+    <div style="padding:14px 16px 16px;">
+      <a id="sss-wa-link" href="#" target="_blank" rel="noopener"
+         style="display:flex;align-items:center;justify-content:center;gap:9px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;padding:13px 16px;border-radius:12px;min-height:48px;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.2-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 15.1 3.6 13.6 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.2-8.4 8.2z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <div style="text-align:center;color:#6B7280;font-size:11.5px;margin-top:7px;">Usually replies within an hour, 10 AM – 8 PM IST</div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin:14px 0 12px;">
+        <div style="flex:1;height:1px;background:#E5E7EB;"></div>
+        <div style="color:#9CA3AF;font-size:11px;">or</div>
+        <div style="flex:1;height:1px;background:#E5E7EB;"></div>
+      </div>
+
+      <div id="sss-email-form">
+        <label for="sss-email" style="display:block;color:#374151;font-size:12px;font-weight:700;margin-bottom:6px;">Get a reply by email</label>
+        <div style="display:flex;gap:8px;">
+          <input id="sss-email" type="email" inputmode="email" placeholder="you@store.in"
+                 style="flex:1;min-width:0;border:1px solid #D1D5DB;border-radius:10px;padding:11px 12px;font-size:14px;outline:none;min-height:44px;">
+          <button type="button" onclick="sssSendEmail()" id="sss-email-btn"
+                  style="background:#111827;color:#fff;border:0;border-radius:10px;padding:11px 15px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:44px;">Send</button>
+        </div>
+        <div id="sss-email-msg" style="display:none;font-size:12px;margin-top:8px;font-weight:600;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating button -->
+  <button type="button" id="sss-support-btn" onclick="sssTogglePanel()" aria-label="Chat on WhatsApp or email us"
+          style="display:flex;align-items:center;gap:9px;background:#25D366;color:#fff;border:0;border-radius:999px;padding:0 18px 0 14px;height:56px;box-shadow:0 10px 28px -6px rgba(37,211,102,.55);cursor:pointer;font-weight:800;font-size:14.5px;">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.2-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 15.1 3.6 13.6 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.2-8.4 8.2z"/></svg>
+    <span id="sss-support-label">Need help?</span>
+  </button>
+</div>
+
+<script>
+  // ---- CONFIG ----
+  var SSS_WHATSAPP = '919325076163';
+  var SSS_NOTIFY_EMAIL = 'gawassarvesh14@smallsellersupport.com';
+  var SSS_API = 'https://script.google.com/macros/s/AKfycbydxBIvfllVOjKyTUBdGhPJiUTxxFWAMemZKXQET7itjBK4nwYjRRqM-fuWDmIHTZ5p/exec';
+  var SSS_DEFAULT_MSG = "Hi Sarvesh! I'm on SmallSellerSupport.com and I need help with a settlement / weight dispute. My question: ";
+
+  function sssToolName() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('tool');
+      if (p) return p.replace('-section', '').replace(/-/g, ' ');
+      var open = document.querySelector('.tool-section:not(.hidden)');
+      if (open && open.id) return open.id.replace('-section', '').replace(/-/g, ' ');
+    } catch (e) {}
+    return 'the tools';
+  }
+
+  function sssBuildWa() {
+    var msg = SSS_DEFAULT_MSG + '(I was using: ' + sssToolName() + ')';
+    return 'https://wa.me/' + SSS_WHATSAPP + '?text=' + encodeURIComponent(msg);
+  }
+
+  function sssTogglePanel() {
+    var p = document.getElementById('sss-support-panel');
+    var open = p.style.display === 'block';
+    p.style.display = open ? 'none' : 'block';
+    if (!open) {
+      var link = document.getElementById('sss-wa-link');
+      if (link) link.href = sssBuildWa();
+      var inp = document.getElementById('sss-email');
+      if (inp) setTimeout(function () { inp.focus(); }, 120);
+    }
+  }
+
+  function sssSendEmail() {
+    var inp = document.getElementById('sss-email');
+    var msg = document.getElementById('sss-email-msg');
+    var btn = document.getElementById('sss-email-btn');
+    var val = (inp.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+      msg.style.display = 'block';
+      msg.style.color = '#DC2626';
+      msg.textContent = 'Please enter a valid email address.';
+      inp.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '...';
+    // Primary: log into Google Sheet + push alert to Sarvesh's phone
+    try {
+      fetch(SSS_API + '?action=save_lead_email&email=' + encodeURIComponent(val)
+            + '&tool=' + encodeURIComponent(sssToolName())
+            + '&page=' + encodeURIComponent(location.pathname), { mode: 'no-cors' }).catch(function () {});
+    } catch (e) {}
+    // Backup: FormSubmit email
+    fetch('https://formsubmit.co/ajax/' + SSS_NOTIFY_EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'NEW LEAD from smallsellersupport.com (email capture)',
+        email: val,
+        Lead_Email: val,
+        Tool_Being_Used: sssToolName(),
+        Page_URL: window.location.href,
+        Captured_At: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      })
+    }).then(function () {
+      msg.style.display = 'block';
+      msg.style.color = '#059669';
+      msg.textContent = 'Got it. I will reply to ' + val + ' within 24 hours.';
+      inp.value = '';
+    }).catch(function () {
+      msg.style.display = 'block';
+      msg.style.color = '#DC2626';
+      msg.textContent = 'Could not send. Please use WhatsApp instead.';
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'Send';
+    });
+  }
+</script>
+<!-- ================= END SUPPORT WIDGET ================= -->
 </body>
 </html>
