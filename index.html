@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="4mPEIggF006gATY48JGbXC-aWMEBGj20TLXs-lXOh7w" />
-    <title>SmallSellerSupport - D2C Profit, Label Cropper &amp; Seller Toolkit</title>
+    <title>SmallSellerSupport — Recover Courier Overbilling &amp; Settlement Short-Payments</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
     <!-- Chart.js Library for Graphs -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -113,11 +114,12 @@
                     <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-blue-50 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
                         <span>🇮🇳 Built for Indian Meesho, Flipkart, Amazon &amp; D2C Sellers</span>
                     </div>
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-tight">Stop Guessing Your E-Commerce Margins.</h1>
-                    <p class="text-base sm:text-lg mb-7 text-blue-100 font-normal max-w-2xl mx-auto lg:mx-0">Auto-crop &amp; sort shipping labels free in seconds, calculate courier volumetric weight, catch hidden RTO/DTO losses, and compare marketplace fees—with zero login.</p>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-tight">Couriers overbill.<br class="hidden sm:block"> Marketplaces short-pay.</h1>
+                    <p class="text-base sm:text-lg mb-2 text-white font-bold max-w-2xl mx-auto lg:mx-0">We show you exactly where — and how to claim it back.</p>
+                    <p class="text-sm sm:text-base mb-7 text-blue-100 font-normal max-w-2xl mx-auto lg:mx-0">Free tools to check your settlement, dispute the weight slab, and crop shipping labels. No login, nothing uploaded, runs in your browser.</p>
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                        <a href="#workspace" class="w-full sm:w-auto bg-white text-blue-600 font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-xl hover:bg-gray-50 transition text-center">Access 7 Free Tools</a>
-                        <a href="#pricing" class="w-full sm:w-auto bg-blue-900/50 hover:bg-blue-900/70 border border-blue-300/30 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl transition text-center">Recover Lost Payouts &amp; Cut RTO (₹49 Trial)</a>
+                        <a href="#workspace" class="w-full sm:w-auto bg-white text-blue-600 font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-xl hover:bg-gray-50 transition text-center">Check My Settlement — Free</a>
+                        <a href="#pricing" class="w-full sm:w-auto bg-blue-900/50 hover:bg-blue-900/70 border border-blue-300/30 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl transition text-center">Get My Money Back →</a>
                     </div>
                     <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-blue-100 font-medium">
                         <span>✓ Zero Seller Login Required</span>
@@ -2331,60 +2333,125 @@
 
     <!-- PRICING SECTION -->
     <section id="pricing" class="overflow-x-clip py-14 sm:py-20 bg-white border-b border-gray-200">
-        <div class="max-w-5xl mx-auto px-4 text-center">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">Simple, Honest Pricing</h2>
-            <p class="text-gray-600 text-sm sm:text-base mb-10">Start with 7 core tools free forever, or unlock all 11 Pro simulators for 3 days at just ₹49 via UPI.</p>
-            <div class="grid md:grid-cols-3 gap-6 text-left">
-                <!-- Starter Free -->
-                <div class="bg-gray-50 p-6 sm:p-7 rounded-2xl shadow-sm border border-gray-200 flex flex-col">
-                    <h3 class="text-xl font-bold text-gray-800 mb-1">Starter</h3>
-                    <div class="text-4xl font-black mb-5">Free</div>
-                    <ul class="space-y-3 mb-8 text-sm text-gray-600 flex-grow">
-                        <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Bulk Label Cropper &amp; SKU Sorter</li>
-                        <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Basic Profit Margin Calculator</li>
-                        <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Volumetric Weight &amp; GST Split</li>
-                        <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Discount, Dead Stock &amp; WA Link Tools</li>
-                    </ul>
-                    <a href="#workspace" class="block text-center bg-gray-200 text-gray-800 font-bold py-3 rounded-xl hover:bg-gray-300 transition">Use Free Tools</a>
-                </div>
-                <!-- 3-Day Trial -->
-                <div class="bg-indigo-50 p-6 sm:p-7 rounded-2xl shadow-sm border-2 border-indigo-200 flex flex-col">
-                    <div class="uppercase tracking-wide text-indigo-600 font-bold text-xs mb-1">Test Everything</div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-1">3-Day Full Trial</h3>
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center">
+                <span class="bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wide">Done for you</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 mb-3">We recover the money. You keep most of it.</h2>
+                <p class="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">Two ways to work with me. Both start with a free check of your last settlement file.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 text-left mt-10">
+                <!-- RECOVERY PACK -->
+                <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-200 flex flex-col">
+                    <div class="uppercase tracking-wide text-gray-500 font-bold text-xs mb-1">One-time</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Recovery Pack</h3>
                     <div class="mb-5">
-                        <span class="text-4xl font-black text-gray-900">₹49</span><span class="text-sm text-gray-500"> one-time</span>
+                        <span class="text-4xl font-black text-gray-900">₹2,999</span><span class="text-sm text-gray-500"> one-time</span>
                     </div>
-                    <ul class="space-y-3 mb-8 text-sm text-gray-700 flex-grow">
-                        <li class="flex items-center"><span class="text-indigo-600 mr-2 font-bold">✔</span> All 11 Pro Tools Unlocked for 3 Days</li>
-                        <li class="flex items-center"><span class="text-indigo-600 mr-2 font-bold">✔</span> Verified UPI + WhatsApp Activation Key</li>
-                        <li class="flex items-center"><span class="text-indigo-600 mr-2 font-bold">✔</span> No Auto-Renewal or Card Needed</li>
-                        <li class="flex items-center"><span class="text-indigo-600 mr-2 font-bold">✔</span> ₹49 Adjusted If You Upgrade in 7 Days</li>
+                    <ul class="space-y-3 mb-7 text-sm text-gray-700 flex-grow">
+                        <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>Full settlement audit — last 60 days, every line</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>Every overcharged order identified with the exact gap in ₹</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>Ready-to-file disputes — Amazon SAFE-T, Meesho claim, Flipkart SPF</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>Evidence checklist + the exact panel path for each claim</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>30 days of WhatsApp support while your claims run</span></li>
                     </ul>
-                    <button type="button" onclick="openProModal('49')" class="block w-full text-center bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition shadow">Start ₹49 Trial</button>
+                    <p class="text-[11px] text-gray-500 mb-4 leading-snug">If nothing is recoverable, you keep the full audit and every dispute letter. No refund expected.</p>
+                    <a href="https://wa.me/919325076163?text=Hi%2C%20I%20want%20the%20Recovery%20Pack%20(%E2%82%B92%2C999).%20Can%20you%20check%20my%20last%20settlement%20free%20first%3F" target="_blank" rel="noopener" class="block text-center bg-gray-900 text-white font-bold py-3 rounded-xl hover:bg-gray-800 transition">Message me on WhatsApp</a>
                 </div>
-                <!-- Pro Seller -->
-                <div class="bg-blue-600 p-6 sm:p-7 rounded-2xl shadow-xl text-white border-2 border-blue-400 flex flex-col relative">
+
+                <!-- RECOVERY RETAINER -->
+                <div class="bg-blue-600 p-6 sm:p-8 rounded-2xl shadow-xl text-white border-2 border-blue-400 flex flex-col relative">
                     <div class="uppercase tracking-wide text-blue-200 font-bold text-xs mb-1">Most Popular</div>
-                    <h3 class="text-xl font-bold mb-1">Pro Seller</h3>
-                    <div class="mb-4">
-                        <span class="text-4xl font-black">₹199</span><span class="text-base font-normal text-blue-200">/mo</span>
+                    <h3 class="text-2xl font-bold mb-2">Recovery Retainer</h3>
+                    <div class="mb-5">
+                        <span class="text-4xl font-black">₹4,999</span><span class="text-base font-normal text-blue-200">/month</span>
                     </div>
-                    <div class="bg-blue-800/50 p-3.5 rounded-xl border border-blue-400/50 mb-6">
-                        <div class="flex justify-between items-center">
-                            <span class="font-bold text-white text-sm">Yearly: ₹1,499/yr</span>
-                            <span class="text-blue-200 line-through text-xs">₹2,388</span>
-                        </div>
-                        <p class="text-green-300 font-bold text-xs mt-1">🎉 Save ₹889 on Annual Plan!</p>
-                    </div>
-                    <ul class="space-y-2.5 mb-8 text-sm text-blue-50 flex-grow">
-                        <li class="flex items-center"><span class="text-green-300 mr-2 font-bold">✔</span> All 7 Free + All 11 Pro Simulators</li>
-                        <li class="flex items-center"><span class="text-green-300 mr-2 font-bold">✔</span> COD Cash-Cycle, DTO Return &amp; Combo Tools</li>
-                        <li class="flex items-center"><span class="text-green-300 mr-2 font-bold">✔</span> Saved SKU Presets, Label Rename &amp; CSVs</li>
-                        <li class="flex items-center"><span class="text-green-300 mr-2 font-bold">✔</span> Priority WhatsApp Support</li>
+                    <ul class="space-y-3 mb-7 text-sm text-blue-50 flex-grow">
+                        <li class="flex items-start gap-2"><span class="text-green-300 font-bold shrink-0">✔</span><span>Everything in Recovery Pack — every month</span></li>
+                        <li class="flex items-start gap-2"><span class="text-green-300 font-bold shrink-0">✔</span><span>I file the disputes — not just write them for you</span></li>
+                        <li class="flex items-start gap-2"><span class="text-green-300 font-bold shrink-0">✔</span><span>Follow-up plus one appeal on every rejection</span></li>
+                        <li class="flex items-start gap-2"><span class="text-green-300 font-bold shrink-0">✔</span><span>Weight slabs, RTO, wrong returns, payout mismatches</span></li>
+                        <li class="flex items-start gap-2"><span class="text-green-300 font-bold shrink-0">✔</span><span>Monthly recovery report on WhatsApp</span></li>
                     </ul>
-                    <button type="button" onclick="openProModal('199')" class="block w-full text-center bg-white text-blue-600 font-extrabold py-3 rounded-xl hover:bg-gray-50 transition shadow">Unlock Pro Now</button>
+                    <p class="text-[11px] text-blue-100 mb-4 leading-snug">Cancel any month. No lock-in, no contract.</p>
+                    <a href="https://wa.me/919325076163?text=Hi%2C%20I%20want%20the%20Recovery%20Retainer%20(%E2%82%B94%2C999%2Fmonth).%20Can%20you%20check%20my%20last%20settlement%20free%20first%3F" target="_blank" rel="noopener" class="block text-center bg-white text-blue-600 font-extrabold py-3 rounded-xl hover:bg-gray-50 transition shadow">Start with a free check</a>
                 </div>
             </div>
+
+            <!-- FREE DIY TOOLS -->
+            <div class="mt-16 text-center">
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900 mb-2">Or do it yourself — free</h3>
+                <p class="text-gray-600 text-sm mb-8 max-w-xl mx-auto">Same logic, your own hands. No login, no upload, nothing leaves your browser.</p>
+                <div class="grid md:grid-cols-3 gap-6 text-left">
+                    <!-- Starter Free -->
+                    <div class="bg-gray-50 p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col">
+                        <h4 class="text-lg font-bold text-gray-800 mb-1">Starter</h4>
+                        <div class="text-3xl font-black mb-4">Free</div>
+                        <ul class="space-y-2.5 mb-6 text-sm text-gray-600 flex-grow">
+                            <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Label Cropper &amp; SKU Sorter</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Dispute Pack Generator</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Settlement Audit (1 order)</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Volumetric Weight &amp; GST Split</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2 font-bold">✔</span> Seller Health Score</li>
+                        </ul>
+                        <a href="#workspace" class="block text-center bg-gray-200 text-gray-800 font-bold py-2.5 rounded-xl hover:bg-gray-300 transition text-sm">Use Free Tools</a>
+                    </div>
+                    <!-- 3-Day Trial -->
+                    <div class="bg-indigo-50 p-6 rounded-2xl shadow-sm border border-indigo-200 flex flex-col">
+                        <div class="uppercase tracking-wide text-indigo-600 font-bold text-[10px] mb-1">Test everything</div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">3-Day Trial</h4>
+                        <div class="mb-4">
+                            <span class="text-3xl font-black text-gray-900">₹49</span><span class="text-xs text-gray-500"> one-time</span>
+                        </div>
+                        <ul class="space-y-2.5 mb-6 text-sm text-gray-700 flex-grow">
+                            <li class="flex items-center"><span class="text-indigo-600 mr-2 font-bold">✔</span> All 11 Pro tools for 3 days</li>
+                            <li class="flex items-center"><span class="text-indigo-600 mr-2 font-bold">✔</span> Verified UPI + WhatsApp key</li>
+                            <li class="flex items-center"><span class="text-indigo-600 mr-2 font-bold">✔</span> No auto-renewal, no card</li>
+                        </ul>
+                        <button type="button" onclick="openProModal('49')" class="block w-full text-center bg-indigo-600 text-white font-bold py-2.5 rounded-xl hover:bg-indigo-700 transition text-sm shadow">Start Trial</button>
+                    </div>
+                    <!-- Pro -->
+                    <div class="bg-gray-900 p-6 rounded-2xl shadow-sm text-white flex flex-col">
+                        <div class="uppercase tracking-wide text-gray-400 font-bold text-[10px] mb-1">Tools only</div>
+                        <h4 class="text-lg font-bold mb-1">Pro Seller</h4>
+                        <div class="mb-4">
+                            <span class="text-3xl font-black">₹199</span><span class="text-xs font-normal text-gray-400">/mo</span>
+                            <div class="text-[11px] text-green-400 font-bold mt-1">Or ₹1,499/year — save ₹889</div>
+                        </div>
+                        <ul class="space-y-2.5 mb-6 text-sm text-gray-300 flex-grow">
+                            <li class="flex items-center"><span class="text-green-400 mr-2 font-bold">✔</span> All 7 free + 11 Pro tools</li>
+                            <li class="flex items-center"><span class="text-green-400 mr-2 font-bold">✔</span> Bulk settlement CSV audit</li>
+                            <li class="flex items-center"><span class="text-green-400 mr-2 font-bold">✔</span> Label rename, presets, CSV export</li>
+                        </ul>
+                        <button type="button" onclick="openProModal('199')" class="block w-full text-center bg-white text-gray-900 font-extrabold py-2.5 rounded-xl hover:bg-gray-100 transition text-sm shadow">Unlock Pro</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDING SELLERS SECTION -->
+    <section id="founding" class="overflow-x-clip py-14 sm:py-16 bg-amber-50 border-b border-amber-200">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <span class="bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wide">20 slots only</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 mb-3 text-gray-900">Founding Sellers — 90 days free</h2>
+            <p class="text-gray-700 text-sm sm:text-base mb-6">I am building this in public. I need 20 sellers who will actually use it and tell me what is broken.</p>
+            <div class="bg-white rounded-2xl border border-amber-200 p-6 text-left mb-6">
+                <p class="font-bold text-gray-900 mb-3 text-sm">What you get</p>
+                <ul class="space-y-2 text-sm text-gray-700 mb-5">
+                    <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>90 days of every Pro tool, free</span></li>
+                    <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>Direct WhatsApp line to me — not a ticket queue</span></li>
+                    <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✔</span><span>Your input decides what gets built next</span></li>
+                </ul>
+                <p class="font-bold text-gray-900 mb-3 text-sm">What I ask in return</p>
+                <ul class="space-y-2 text-sm text-gray-700">
+                    <li class="flex items-start gap-2"><span class="text-blue-600 font-bold shrink-0">→</span><span>One 15-minute call at the end of week two</span></li>
+                    <li class="flex items-start gap-2"><span class="text-blue-600 font-bold shrink-0">→</span><span>Use it properly at least twice</span></li>
+                </ul>
+                <p class="text-[11px] text-gray-500 mt-4 leading-snug">No review required. No logo required. Nothing to post. If it genuinely helped by day 60, you can choose to be listed as a Founding Seller — only if you want to.</p>
+            </div>
+            <a href="https://wa.me/919325076163?text=Hi%2C%20I%20want%20a%20Founding%20Seller%20slot%20(90%20days%20free).%20My%20store%3A%20" target="_blank" rel="noopener" class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-8 py-3.5 rounded-xl transition shadow">Claim a Founding Seller slot</a>
+            <p class="text-[11px] text-amber-800 mt-3 font-semibold">15 of 20 still open</p>
         </div>
     </section>
 
